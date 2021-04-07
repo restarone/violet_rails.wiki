@@ -73,6 +73,16 @@ sudo systemctl status puma.service
 setup the server block for restarone.solutions
 ``` bash
 server {
+    listen      80;
+
+
+    #Rewrite all nonssl requests to ssl.
+    return 301 https://$host$request_uri;
+}
+
+
+
+server {
 
     location / {
         proxy_pass http://localhost:3000;
@@ -88,15 +98,6 @@ server {
     ssl_certificate_key /etc/letsencrypt/live/restarone.solutions/privkey.pem; # managed by Certbot
     include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
     ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem; # managed by Certbot
-}
-
-
-server {
-    listen      80;
-
-
-    #Rewrite all nonssl requests to ssl.
-    return 301 https://$host$request_uri;
 }
 
 ```
