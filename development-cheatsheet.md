@@ -22,3 +22,12 @@ docker-compose run --rm solutions_test rails test
 # or
 ./run_tests.sh
 ```
+### Deploying the app
+clear assets from docker
+``` bash
+docker-compose run --rm solutions_app rails assets:clobber
+```
+deploy to environment
+``` bash
+BRANCH=branch bundle exec cap staging deploy
+```
