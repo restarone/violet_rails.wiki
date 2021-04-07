@@ -31,3 +31,16 @@ deploy to environment
 ``` bash
 BRANCH=branch bundle exec cap staging deploy
 ```
+### cleaning out the staging database
+connect to psql
+``` bash
+psql -h ec2-3-83-199-128.compute-1.amazonaws.com -p 5432 -d postgres -U postgres
+```
+kill existing connections
+``` bash
+REVOKE CONNECT ON DATABASE violet_staging FROM public;
+
+SELECT pg_terminate_backend(pg_stat_activity.pid)
+FROM pg_stat_activity
+WHERE pg_stat_activity.datname = 'violet_staging';
+```
