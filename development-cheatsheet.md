@@ -5,7 +5,7 @@ docker-compose build
 docker-compose up
 docker attach solutions_app
 ```
-teardown 
+teardown, further reading: https://stackoverflow.com/questions/34658836/docker-is-in-volume-in-use-but-there-arent-any-docker-containers
 ``` bash
 docker-compose stop solutions_app \                                                                                                                                                              
 && docker-compose rm -f solutions_app \
