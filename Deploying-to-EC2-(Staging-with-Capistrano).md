@@ -89,6 +89,10 @@ sudo systemctl daemon-reload
 sudo systemctl enable puma.service
 sudo systemctl start puma.service
 sudo systemctl status puma.service
+
+sudo systemctl enable sidekiq.service
+sudo systemctl start sidekiq.service
+sudo systemctl status sidekiq.service
 ```
 
 ## nginx setup (/etc/nginx/sites-available/restarone.solutions.conf)
