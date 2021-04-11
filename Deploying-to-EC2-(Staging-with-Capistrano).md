@@ -62,6 +62,27 @@ Restart=always
 WantedBy=multi-user.target
 ```
 
+for sidekiq (in /etc/systemd/system/sidekiq.service)
+``` bash
+[Unit]
+Description=sidekiq
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/var/www/violet/current
+EnvironmentFile=/var/www/violet/.rbenv-vars
+ExecStart=/home/ubuntu/.rbenv/bin/rbenv exec bundle exec sidekiq -c 1
+ExecStop=ps -ef | grep sidekiq | grep -v grep | awk '{print $2}' | xargs kill -9
+TimeoutSec=15
+Restart=always
+
+
+[Install]
+WantedBy=multi-user.target
+```
+
 enable the service by running
 ``` bash
 sudo systemctl daemon-reload
