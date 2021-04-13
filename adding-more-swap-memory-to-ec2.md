@@ -18,7 +18,7 @@ nvme1n1     259:2    0    2G  0 disk
 ```
 # point to the volume you want to use as swap
 ``` bash
-sudo mkswap /dev/xvdf
+sudo mkswap /dev/nvme1n1
 ```
 #enable swap
 ``` bash
