@@ -22,7 +22,7 @@ sudo mkswap /dev/nvme1n1
 ```
 #enable swap
 ``` bash
-sudo swapon /dev/xvdf
+sudo swapon /dev/nvme1n1
 ```
 # open the swap config and make the swap persist between reboots
 ``` bash
@@ -30,7 +30,7 @@ sudo nano /etc/fstab
 ```
 # add this line to the end of the file 
 ``` bash
-/dev/xvdf none swap sw 0 0
+/dev/nvme1n1 none swap sw 0 0
 ```
 # check swap space
 ``` bash
