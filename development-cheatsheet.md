@@ -1,4 +1,15 @@
 ### Running the app
+Env variables, set these in .env.development / .env.test
+``` bash
+RAILS_ENV=development
+DATABASE_HOST=solutions_db
+DATABASE_USERNAME=postgres
+DATABASE_PASSWORD=password
+DATABASE_NAME=r_solutions_development
+DATABASE_PORT=5432
+APP_HOST=lvh.me:5250
+REDIS_URL=redis://solutions_redis:6379/12
+```
 build the project
 ```  bash
 docker-compose build
