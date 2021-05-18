@@ -1,4 +1,15 @@
 ### Running the app
+
+If you are running parts of the app outside of docker (ie; capistrano deploy), you will need to stub out your own postgres db connection: 
+``` yml
+  host: localhost
+  port: 5432
+  database: solutions_development
+  username: postgres
+  password: postgres
+```
+
+
 Env variables, set these in .env.development / .env.test
 ``` bash
 RAILS_ENV=development
