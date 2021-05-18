@@ -1,7 +1,11 @@
 ### Running the app
 
-If you are running parts of the app outside of docker (ie; capistrano deploy), you will need to stub out your own postgres db connection: 
+If you are running parts of the app outside of docker (ie; capistrano deploy), you will need to stub out your own postgres db connection in database.yml: 
 ``` yml
+development:
+  <<: *default
+
+
   host: localhost
   port: 5432
   database: solutions_development
