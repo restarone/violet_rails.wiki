@@ -1,5 +1,5 @@
 # Deploying to Heroku
-## Prep the local repo
+## Prep the local repo and push to heroku
 Clone the repository and add the heroku remote origin
 ``` bash
 git clone git@github.com:restarone/violet_rails.git
@@ -15,7 +15,7 @@ Push to heroku
 ``` bash
 git push heroku master
 ```
-login to the heroku console and set your environment variables
+login to the heroku console and set your environment variables, you will need to set all of these to the appropriate values to get full functionality
 ``` bash
 RAILS_ENV=production
 DATABASE_HOST=herokudbURL
@@ -32,4 +32,9 @@ AWS_ACCESS_KEY_ID=foo
 AWS_SECRET_ACCESS_KEY=foo
 AWS_REGION=us-east-1
 AWS_BUCKET=example.com
+```
+## setup the application and your root account
+migrate the database on heroku: 
+``` bash
+heroku run rake db:migrate 
 ```
