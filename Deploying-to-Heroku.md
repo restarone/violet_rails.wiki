@@ -8,6 +8,7 @@ heroku create
 # if you have an existing remote origin then connect it like this: 
 heroku git:remote -a your-app-here
 ```
+Then login to heroku and provision a postgres database for the app manually: https://elements.heroku.com/addons/heroku-postgresql
 Push to heroku 
 ``` bash
 git push heroku master
