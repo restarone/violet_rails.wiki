@@ -29,8 +29,9 @@ AWS_ACCESS_KEY_ID=foo
 AWS_SECRET_ACCESS_KEY=foo
 AWS_REGION=us-east-1
 AWS_BUCKET=example.com
-REDIS_URL=redisurl
+REDIS_URL=REDISTOGO_URL
 ```
+make sure to copy the REDISTOGO_URL (this is immutable in heroku) as the REDIS_URL
 ## setup the application and your root account
 migrate the database on heroku: 
 ``` bash
