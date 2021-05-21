@@ -8,3 +8,7 @@ heroku create
 # if you have an existing remote origin then connect it like this: 
 heroku git:remote -a your-app-here
 ```
+Push to heroku 
+``` bash
+git push heroku master
+```
