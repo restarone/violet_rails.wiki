@@ -54,3 +54,31 @@ this will grant you permissions for managing subdomains with your domain and inv
 
 ## At this point, most things should work
 You will need to setup storage next, for that we will configure AWS S3 like this: 
+### AWS IAM setup
+We will create a user with programmatic access and not grant any permissions to that user. 
+![Screenshot from 2021-05-21 16-34-04](https://user-images.githubusercontent.com/35935196/119196204-ce3ba780-ba53-11eb-8743-0d514e32bea6.png)
+Next we navigate to policies and create a policy that we can attach directly (so the programmatic user will ONLY have access to this specific S3 bucket)
+![Screenshot from 2021-05-21 16-34-57](https://user-images.githubusercontent.com/35935196/119196310-f3c8b100-ba53-11eb-883c-6f6cdc8ede40.png)
+Create a customer managed policy with the following configuration: 
+``` json
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Action": [
+                "s3:ListBucket"
+            ],
+            "Resource": "arn:aws:s3:::example.com"
+        },
+        {
+            "Action": "s3:*",
+            "Effect": "Allow",
+            "Resource": [
+                "arn:aws:s3:::example.com",
+                "arn:aws:s3:::example.com/*"
+            ]
+        }
+    ]
+}
+```
