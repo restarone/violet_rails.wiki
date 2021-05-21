@@ -1,4 +1,3 @@
-# Deploying to Heroku
 View the demo app here: https://violet-rails.herokuapp.com/
 ## Prep the local repo and push to heroku
 Clone the repository and add the heroku remote origin
