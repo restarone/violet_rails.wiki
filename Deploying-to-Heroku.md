@@ -16,12 +16,9 @@ Push to heroku
 ``` bash
 git push heroku master
 ```
-login to the heroku console and set your environment variables, you will need to set all of these to the appropriate values to get full functionality
+login to the heroku console and set your environment variables, you will need to set all of these to the appropriate values to get full functionality. Here are all the relevant configurations variables for Heroku
 ``` bash
-RAILS_ENV=production
 APP_HOST=example.com
-RAILS_SERVE_STATIC_FILES=true
-SECRET_KEY_BASE=foobarbazquux
 MAILGUN_API_KEY=foo
 MAILGUN_INGRESS_SIGNING_KEY=foo
 AWS_ACCESS_KEY_ID=foo
@@ -55,7 +52,7 @@ this will grant you permissions for managing subdomains with your domain and inv
 ## At this point, most things should work
 You will need to setup storage next, for that we will configure AWS S3 like this: 
 ### AWS IAM setup
-We will create a user with programmatic access and not grant any permissions to that user. 
+We will create a user with programmatic access and not grant any permissions to that user. Make sure to download the credentials 
 ![Screenshot from 2021-05-21 16-34-04](https://user-images.githubusercontent.com/35935196/119196204-ce3ba780-ba53-11eb-8743-0d514e32bea6.png)
 Next we navigate to policies and create a policy that we can attach directly (so the programmatic user will ONLY have access to this specific S3 bucket)
 ![Screenshot from 2021-05-21 16-34-57](https://user-images.githubusercontent.com/35935196/119196310-f3c8b100-ba53-11eb-883c-6f6cdc8ede40.png)
@@ -105,4 +102,14 @@ Set the following CORS config (allow all origins) and click save.
         "ExposeHeaders": []
     }
 ]
+```
+Hopefully everything is correctly set and your user is able to programmatically access that specific S3 bucket (and limited only to that one). 
+Now go to Heroku and set the following variables related to S3: 
+
+```bash
+AWS_ACCESS_KEY_ID=foo
+AWS_SECRET_ACCESS_KEY=foo
+AWS_REGION=us-east-1
+AWS_BUCKET=example.com
+
 ```
