@@ -111,5 +111,6 @@ AWS_ACCESS_KEY_ID=foo
 AWS_SECRET_ACCESS_KEY=foo
 AWS_REGION=us-east-1
 AWS_BUCKET=example.com
-
 ```
+To test if storage works, login to the admin panel (yourdomain.com/admin) and then click on web settings to upload a company logo/favicon: 
+![Screenshot from 2021-05-21 17-02-56](https://user-images.githubusercontent.com/35935196/119197935-8a966d00-ba56-11eb-9f6c-2df6605860f3.png)
