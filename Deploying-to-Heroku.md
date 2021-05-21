@@ -9,8 +9,9 @@ heroku create
 # if you have an existing heroku remote origin then connect it: 
 heroku git:remote -a your-app-here
 ```
-Then login to heroku and provision a postgres database for the app manually: 
+Then login to heroku and provision a postgres database and redis-to-go for the app manually: 
 https://elements.heroku.com/addons/heroku-postgresql
+https://elements.heroku.com/addons/redistogo
 
 Push to heroku 
 ``` bash
@@ -19,11 +20,6 @@ git push heroku master
 login to the heroku console and set your environment variables, you will need to set all of these to the appropriate values to get full functionality
 ``` bash
 RAILS_ENV=production
-DATABASE_HOST=herokudbURL
-DATABASE_USERNAME=herokudbuser
-DATABASE_PASSWORD=password
-DATABASE_NAME=violet_production
-DATABASE_PORT=5432
 APP_HOST=example.com
 RAILS_SERVE_STATIC_FILES=true
 SECRET_KEY_BASE=foobarbazquux
