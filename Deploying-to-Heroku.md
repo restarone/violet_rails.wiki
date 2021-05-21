@@ -85,3 +85,24 @@ Create a customer managed policy with the following configuration (replace examp
 Next, attach that policy directly to the user (by searching for it, because its customer managed): 
 
 ![Screenshot from 2021-05-21 16-40-36](https://user-images.githubusercontent.com/35935196/119197109-4060bc00-ba55-11eb-9828-b4d87474ac38.png)
+Once the policy is attached (feel free to use the policy simulator to test if it works) hop over to S3 and create a bucket with the name you provided before (for me its example.com). Navigate to the permissions tab on the bucket and click on CORS configuration:
+![Screenshot from 2021-05-21 16-36-32](https://user-images.githubusercontent.com/35935196/119197402-ab11f780-ba55-11eb-987c-f874d336d72e.png)
+Set the following CORS config (allow all origins) and click save. 
+``` json
+[
+    {
+        "AllowedHeaders": [
+            "*"
+        ],
+        "AllowedMethods": [
+            "PUT",
+            "POST",
+            "DELETE"
+        ],
+        "AllowedOrigins": [
+            "*"
+        ],
+        "ExposeHeaders": []
+    }
+]
+```
