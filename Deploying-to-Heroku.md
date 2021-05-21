@@ -47,3 +47,4 @@ then run the generators that will create the root subdomain (for the domain apex
 Subdomain.unsafe_bootstrap_root_domain
 Subdomain.unsafe_bootstrap_www_subdomain
 ```
+Visit the URL for your heroku app and you will see the message "Hello from public"
