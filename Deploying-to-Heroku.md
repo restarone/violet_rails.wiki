@@ -59,7 +59,7 @@ We will create a user with programmatic access and not grant any permissions to 
 ![Screenshot from 2021-05-21 16-34-04](https://user-images.githubusercontent.com/35935196/119196204-ce3ba780-ba53-11eb-8743-0d514e32bea6.png)
 Next we navigate to policies and create a policy that we can attach directly (so the programmatic user will ONLY have access to this specific S3 bucket)
 ![Screenshot from 2021-05-21 16-34-57](https://user-images.githubusercontent.com/35935196/119196310-f3c8b100-ba53-11eb-883c-6f6cdc8ede40.png)
-Create a customer managed policy with the following configuration: 
+Create a customer managed policy with the following configuration (replace example.com with the name of your bucket-- which you will create later), give it a name you can quickly lookup later: 
 ``` json
 {
     "Version": "2012-10-17",
@@ -82,3 +82,6 @@ Create a customer managed policy with the following configuration:
     ]
 }
 ```
+Next, attach that policy directly to the user (by searching for it, because its customer managed): 
+
+![Screenshot from 2021-05-21 16-40-36](https://user-images.githubusercontent.com/35935196/119197109-4060bc00-ba55-11eb-9828-b4d87474ac38.png)
