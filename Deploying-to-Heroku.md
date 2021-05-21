@@ -52,3 +52,6 @@ Now to set your root account, make sure you're in a heroku console session and r
 User.create!(email: 'youremail@example.com', password: 'password-here', password_confirmation: 'password-here', global_admin: true, confirmed_at: Time.now, can_edit_users: true)
 ```
 this will grant you permissions for managing subdomains with your domain and inviting other users/editing permissions
+
+## At this point, most things should work
+You will need to setup storage next, for that we will configure AWS S3 like this: 
