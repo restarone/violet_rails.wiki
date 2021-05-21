@@ -6,7 +6,7 @@ Clone the repository and add the heroku remote origin
 git clone git@github.com:restarone/violet_rails.git
 # if you don't have a remote origin, you can run: 
 heroku create
-# if you have an existing remote origin then connect it like this: 
+# if you have an existing heroku remote origin then connect it: 
 heroku git:remote -a your-app-here
 ```
 Then login to heroku and provision a postgres database for the app manually: 
