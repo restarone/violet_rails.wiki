@@ -12,3 +12,21 @@ Push to heroku
 ``` bash
 git push heroku master
 ```
+login to the heroku console and set your environment variables
+``` bash
+RAILS_ENV=production
+DATABASE_HOST=herokudbURL
+DATABASE_USERNAME=herokudbuser
+DATABASE_PASSWORD=password
+DATABASE_NAME=violet_production
+DATABASE_PORT=5432
+APP_HOST=example.com
+RAILS_SERVE_STATIC_FILES=true
+SECRET_KEY_BASE=foobarbazquux
+MAILGUN_API_KEY=foo
+MAILGUN_INGRESS_SIGNING_KEY=foo
+AWS_ACCESS_KEY_ID=foo
+AWS_SECRET_ACCESS_KEY=foo
+AWS_REGION=us-east-1
+AWS_BUCKET=example.com
+```
