@@ -38,3 +38,12 @@ migrate the database on heroku:
 ``` bash
 heroku run rake db:migrate 
 ```
+to bootstrap the stubbed landing page for the domain, first jump into the rails console on the app by running: 
+``` bash
+heroku console 
+```
+then run the generators that will create the root subdomain (for the domain apex) and the stubbed landing page
+``` ruby
+Subdomain.unsafe_bootstrap_root_domain
+Subdomain.unsafe_bootstrap_www_subdomain
+```
