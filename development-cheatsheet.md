@@ -31,6 +31,12 @@ docker-compose build
 docker-compose up
 docker attach solutions_app
 ```
+create the database
+```  bash
+docker-compose run --rm solutions_app rails db:create
+docker-compose run --rm solutions_app rails db:migrate
+docker-compose run --rm solutions_app rails db:seed
+```
 teardown, further reading: https://stackoverflow.com/questions/34658836/docker-is-in-volume-in-use-but-there-arent-any-docker-containers
 ``` bash
 docker-compose stop solutions_app \                                                                                                                                                              
