@@ -1,6 +1,6 @@
-### Running the app
-
-If you are running parts of the app outside of docker (ie; capistrano deploy), you will need to stub out your own postgres db connection in database.yml: 
+# Running the app
+## pick the correct database configuration for your system (the default configuration is for Docker/Production)
+If you are running parts of the app outside of docker (ie; capistrano deploy), you will need to stub out your own postgres db connection in database.yml like this: 
 ``` yml
 development:
   <<: *default
@@ -12,9 +12,8 @@ development:
   username: postgres
   password: postgres
 ```
-
-
-Env variables, set these in .env.development / .env.test
+## Set ENV variables
+View the latest [Github CI configuration file](https://github.com/restarone/violet_rails/blob/master/ci_env.cfg), and use that as a baseline to set these in the application root called `.env.development` / `.env.test`
 ``` bash
 RAILS_ENV=development
 DATABASE_HOST=solutions_db
@@ -25,18 +24,19 @@ DATABASE_PORT=5432
 APP_HOST=lvh.me:5250
 REDIS_URL=redis://solutions_redis:6379/12
 ```
-build the project
+## build the project
 ```  bash
 docker-compose build
 docker-compose up
 docker attach solutions_app
 ```
-create the database
+## create the database
 ```  bash
 docker-compose run --rm solutions_app rails db:create
 docker-compose run --rm solutions_app rails db:migrate
 docker-compose run --rm solutions_app rails db:seed
 ```
+## Clean up (gem cache clear)
 teardown, further reading: https://stackoverflow.com/questions/34658836/docker-is-in-volume-in-use-but-there-arent-any-docker-containers
 ``` bash
 docker-compose stop solutions_app \                                                                                                                                                              
@@ -44,6 +44,7 @@ docker-compose stop solutions_app \
 && docker-compose build \
 && docker-compose up -d solutions_app
 ```
+## common commands 
 running a console
 ``` bash
 docker-compose run --rm solutions_app rails c
@@ -54,7 +55,7 @@ docker-compose run --rm solutions_test rails test
 # or
 ./run_tests.sh
 ```
-### Deploying the app
+## Deploying the app
 clear assets from docker
 ``` bash
 docker-compose run --rm solutions_app rails assets:clobber
@@ -63,7 +64,7 @@ deploy to environment
 ``` bash
 BRANCH=branch bundle exec cap staging deploy
 ```
-### cleaning out the staging database
+## cleaning out the staging database
 connect to psql
 ``` bash
 psql -h ec2-3-83-199-128.compute-1.amazonaws.com -p 5432 -d postgres -U postgres
