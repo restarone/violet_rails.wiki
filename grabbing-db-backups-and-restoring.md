@@ -15,5 +15,5 @@ docker-compose exec solutions_db sh
 
 ### Restoring to local
 ``` bash
-pg_restore --clean --no-acl --no-owner --format=c --jobs=8 -U postgres -d r_solutions_development var/shared/restarone-solutions-staging.backup
+pg_restore --clean --no-acl --no-owner --format=c --jobs=8 -U postgres -d r_solutions_development restarone-solutions-staging.backup
 ```
