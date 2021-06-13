@@ -128,7 +128,7 @@ sudo systemctl status sidekiq.service
 ```
 
 ## nginx setup (/etc/nginx/sites-available/restarone.solutions.conf)
-setup the server block for restarone.solutions
+the setup for restarone.solutions looks something like this (with SSL configuration in place). 
 ``` bash
 server {
     listen      80;
@@ -159,6 +159,30 @@ server {
 }
 
 ```
+But a good starting point would be: 
+``` bash
+server {
+    listen 80;
+    server_name  observatory.restarone.ngrok.io;
+
+    location / {
+        proxy_pass http://localhost:3000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade websocket;
+        proxy_set_header Connection Upgrade;
+    }
+    client_max_body_size 4G;
+}
+
+```
+
+
+
 then symlink it and restart nginx
 ``` bash
 sudo ln -s /etc/nginx/sites-available/restarone.solutions.conf /etc/nginx/sites-enabled/restarone.solutions.conf
