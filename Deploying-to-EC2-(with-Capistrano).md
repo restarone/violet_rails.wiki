@@ -24,6 +24,10 @@ sudo apt install redis-server -y
 
 sudo apt-get install nginx -y
 ```
+## allow ubuntu to write to /var/www
+``` bash
+sudo chown -R ubuntu /var/www
+```
 
 ## env vars
 create these at /var/www/violet/.rbenv-vars
@@ -138,10 +142,7 @@ remove the default nginx configuration
 sudo rm /etc/nginx/sites-enabled/default
 sudo rm /etc/nginx/sites-available/default
 ```
-## allow ubuntu to write to /var/www
-``` bash
-sudo chown -R ubuntu /var/www
-```
+
 
 setup SSL and certbot
 ``` bash
