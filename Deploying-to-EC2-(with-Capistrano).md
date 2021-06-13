@@ -29,6 +29,13 @@ sudo apt-get install nginx -y
 sudo chown -R ubuntu /var/www
 ```
 
+## create configuration files
+
+```
+cd /var/www/violet/shared/config
+touch cable.yml database.yml secrets.yml  storage.yml webpacker.yml
+```
+
 ## env vars
 create these at /var/www/violet/.rbenv-vars
 ``` bash
