@@ -36,6 +36,17 @@ cd /var/www/violet/shared/config
 touch cable.yml database.yml secrets.yml  storage.yml webpacker.yml
 ```
 
+## make env variables available to the app (for rbenv and rbenv vars)
+clone the rbenv repo:
+``` bash
+git clone https://github.com/rbenv/rbenv-vars.git $(rbenv root)/plugins/rbenv-vars
+```
+
+to load env variables in rails console put this in in ~/.bashrc
+``` bash
+export PATH="$HOME/.rbenv/plugins/ruby-build/bin:$HOME/.rbenv/bin:$PATH"
+```
+
 ## env vars
 create these at /var/www/violet/.rbenv-vars
 ``` bash
@@ -180,18 +191,6 @@ ALTER ROLE  violet_staging_ubuntu  WITH LOGIN;
 ALTER USER  violet_staging_ubuntu  CREATEDB;
 ALTER USER  violet_staging_ubuntu  WITH PASSWORD 'passwordhere';
 ```
-
-## make env variables available to the app (for rbenv and rbenv vars)
-clone the rbenv repo:
-``` bash
-git clone https://github.com/rbenv/rbenv-vars.git $(rbenv root)/plugins/rbenv-vars
-```
-
-to load env variables in rails console put this in in ~/.bashrc
-``` bash
-export PATH="$HOME/.rbenv/plugins/ruby-build/bin:$HOME/.rbenv/bin:$PATH"
-```
-
 ## creating the database
 ``` bash
 psql -h ec2-3-83-199-128.compute-1.amazonaws.com -p 5432 -U violet_staging_ubuntu -d postgres -c 'CREATE DATABASE violet_staging'
