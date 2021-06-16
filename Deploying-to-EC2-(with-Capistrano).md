@@ -24,6 +24,10 @@ sudo apt install redis-server -y
 
 sudo apt-get install nginx -y
 ```
+## RDS is strongly recommended. but if you want to install postgres on the same server for testing purposes...
+You can do so by following the gist here: https://gist.github.com/donrestarone/c1c7ca2e289313e757c2f8ef98c6aa86
+ 
+
 ## allow ubuntu to write to /var/www
 ``` bash
 sudo chown -R ubuntu /var/www
