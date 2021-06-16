@@ -155,11 +155,9 @@ server {
     }
     client_max_body_size 4G;
 
-    listen 443 ssl; # managed by Certbot
-    ssl_certificate /etc/letsencrypt/live/restarone.solutions/fullchain.pem; # managed by Certbot
-    ssl_certificate_key /etc/letsencrypt/live/restarone.solutions/privkey.pem; # managed by Certbot
-    include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
-    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem; # managed by Certbot
+    listen 443 ssl;
+    ssl_certificate /etc/letsencrypt/live/restarone.solutions/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/restarone.solutions/privkey.pem;
 }
 
 ```
