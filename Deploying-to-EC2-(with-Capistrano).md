@@ -202,7 +202,7 @@ setup SSL and certbot
 ``` bash
 sudo apt-get install python3-certbot-nginx
 sudo certbot certonly --manual --preferred-challenges=dns --email contact@restarone.com --server https://acme-v02.api.letsencrypt.org/directory  --agree-tos --manual-public-ip-logging-ok -d "*.restarone.solutions" -d "restarone.solutions"
-sudo certbot renew
+# run the above script again to renew
 more info on renewing available here: https://community.letsencrypt.org/t/an-authentication-script-must-be-provided-with-manual-auth-hook/74301/2
 ```
 ## setup the postgres user
