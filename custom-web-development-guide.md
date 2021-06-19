@@ -1,4 +1,3 @@
-# Custom Web Development Guide
 Since Violet Rails uses ComfortableMexicanSofa as a CMS, This guide is based on: https://github.com/comfy/comfortable-mexican-sofa/wiki 
 
 ## CSS and styling
