@@ -13,3 +13,13 @@ Bootstrap 4 and jQuery are included out of the box. To override Bootstrap styles
 </style>
 ```
 This will set the background to a file that is in the CMS (notice the single quotes wrapping the snippet `{{ cms:file_link 30 }}`
+
+## linking assets
+To safely link assets, without redactor -- well, redacting your code. Follow this pattern: 
+``` ruby
+{{ cms:file_link 5, as: image, class:"img-fluid img1" }}
+```
+This will generate the following HTML:
+``` html
+<img src="https://dynamically-generated-url-here.com" class="img-fluid img1" alt="filename.file-extension"  />
+```
