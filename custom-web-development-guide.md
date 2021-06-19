@@ -23,5 +23,7 @@ To safely link assets, without redactor -- well, redacting your code. Follow thi
 ```
 This will generate the following HTML:
 ``` html
-<img src="https://dynamically-generated-url-here.com" class="img-fluid img1" alt="filename.file-extension"  />
+<div class="container">
+  <img src="https://dynamically-generated-url-here.com" class="img-fluid img1" alt="filename.file-extension"  />
+</div>
 ```
