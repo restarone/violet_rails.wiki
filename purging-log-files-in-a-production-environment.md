@@ -14,15 +14,9 @@ drop in the following configuration to rotate logs for rails:
   notifempty
   copytruncate
 }
-
-/var/log/nginx/*.log {
-  daily
-  missingok
-  rotate 7
-  compress
-  delaycompress
-  notifempty
-  copytruncate
-}
+```
+after editing the configuration, run the following for the change to take effect: 
+``` bash
+sudo /usr/sbin/logrotate -f /etc/logrotate.conf
 ```
 source: https://gorails.com/guides/rotating-rails-production-logs-with-logrotate
