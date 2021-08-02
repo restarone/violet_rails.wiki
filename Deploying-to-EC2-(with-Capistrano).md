@@ -196,9 +196,7 @@ remove the default nginx configuration
 sudo rm /etc/nginx/sites-enabled/default
 sudo rm /etc/nginx/sites-available/default
 ```
-
-
-setup SSL and certbot
+## setup SSL and certbot
 ``` bash
 sudo apt-get install python3-certbot-nginx
 sudo certbot certonly --manual --preferred-challenges=dns --email contact@restarone.com --server https://acme-v02.api.letsencrypt.org/directory  --agree-tos --manual-public-ip-logging-ok -d "*.restarone.solutions" -d "restarone.solutions"
