@@ -40,10 +40,10 @@ bundle exec cap production deploy
 ```
 
 ## create configuration files
-
+After creation, copy paste the configurations found in the repository (eg: config/cable.yml, config/database.yml, config/secrets.yml etc)
 ```
 cd /var/www/violet/shared/config
-touch cable.yml database.yml secrets.yml  storage.yml webpacker.yml
+touch cable.yml database.yml secrets.yml  storage.yml webpacker.yml sidekiq.yml
 ```
 
 ## make env variables available to the app (for rbenv and rbenv vars)
