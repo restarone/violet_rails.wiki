@@ -33,6 +33,12 @@ You can do so by following the gist here: https://gist.github.com/donrestarone/c
 sudo chown -R ubuntu /var/www
 ```
 
+## try to run a deployment
+it will fail, but capistrano will create the file structure needed by the application. Set the IP address of your server in config/deploy/production.rb and run:
+``` bash
+bundle exec cap production deploy
+```
+
 ## create configuration files
 
 ```
