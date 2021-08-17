@@ -45,6 +45,23 @@ After creation, copy paste the configurations found in the repository (eg: confi
 cd /var/www/violet/shared/config
 touch cable.yml database.yml secrets.yml  storage.yml webpacker.yml sidekiq.yml
 ```
+## setup the postgres user
+connect to the server
+``` bash
+psql -h ec2-3-83-199-128.compute-1.amazonaws.com -p 5432 -d postgres -U postgres
+```
+create the role with permissions
+``` SQL
+CREATE ROLE violet_staging_ubuntu;
+ALTER ROLE  violet_staging_ubuntu  WITH LOGIN;
+ALTER USER  violet_staging_ubuntu  CREATEDB;
+ALTER USER  violet_staging_ubuntu  WITH PASSWORD 'passwordhere';
+```
+## creating the database
+``` bash
+psql -h ec2-3-83-199-128.compute-1.amazonaws.com -p 5432 -U violet_staging_ubuntu -d postgres -c 'CREATE DATABASE violet_staging'
+```
+
 
 ## make env variables available to the app (for rbenv and rbenv vars)
 clone the rbenv repo:
@@ -209,20 +226,5 @@ sudo certbot certonly --manual --preferred-challenges=dns --email contact@restar
 # run the above script again to renew
 more info on renewing available here: https://community.letsencrypt.org/t/an-authentication-script-must-be-provided-with-manual-auth-hook/74301/2
 ```
-## setup the postgres user
-connect to the server
-``` bash
-psql -h ec2-3-83-199-128.compute-1.amazonaws.com -p 5432 -d postgres -U postgres
-```
-create the role with permissions
-``` SQL
-CREATE ROLE violet_staging_ubuntu;
-ALTER ROLE  violet_staging_ubuntu  WITH LOGIN;
-ALTER USER  violet_staging_ubuntu  CREATEDB;
-ALTER USER  violet_staging_ubuntu  WITH PASSWORD 'passwordhere';
-```
-## creating the database
-``` bash
-psql -h ec2-3-83-199-128.compute-1.amazonaws.com -p 5432 -U violet_staging_ubuntu -d postgres -c 'CREATE DATABASE violet_staging'
-```
+
 
