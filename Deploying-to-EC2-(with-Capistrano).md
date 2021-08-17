@@ -227,4 +227,7 @@ sudo certbot certonly --manual --preferred-challenges=dns --email contact@restar
 more info on renewing available here: https://community.letsencrypt.org/t/an-authentication-script-must-be-provided-with-manual-auth-hook/74301/2
 ```
 
+## create the global admin and domain apex 'subdomain'
+follow the guide here: https://github.com/restarone/violet_rails/wiki/First-time-setup-script-(after-deployment) 
+
 
