@@ -20,3 +20,13 @@
 If everything is done right, you will have a rich preview like this when you share your website on social media (LinkedIn, Facebook, Twitter, Slack, Whatsapp etc): 
 
 ![Screenshot from 2021-08-18 17-30-47 1](https://user-images.githubusercontent.com/35935196/129975427-49403b96-6f1c-4570-a5c7-6e959caaa3bd.png)
+
+# Measuring SEO/SMO performance
+To see how well optimized your site is for search engines and social media sharing, please use these tools:
+* https://www.dotcom-tools.com/website-speed-test
+* https://www.seobility.net/en/seocheck/
+* https://totheweb.com/learning_center/tools-search-engine-simulator/
+* http://tools.seobook.com/general/spider-test/
+* https://socialsharepreview.com/
+* https://cards-dev.twitter.com/validator
+* https://www.linkedin.com/post-inspector/
