@@ -23,6 +23,9 @@ If you are using Mailgun, make sure to verify your new domain with mailgun. Othe
 # Configure logrotate
 A production system with lots of traffic and users will generate lots of logs. To prevent the server from running out of storage, configure log rotate to compress and purge log files using this guide: https://github.com/restarone/violet_rails/wiki/purging-log-files-in-a-production-environment
 
+# make sure mailgun authorizations are in place
+or double check whatever email provider you are using can send emails with the new app host
+
 # Restart the system!
 Once all these changes are made, you will have to manually restart nginx and puma: 
 ``` bash
