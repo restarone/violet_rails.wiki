@@ -27,3 +27,76 @@ This will generate the following HTML:
   <img src="https://dynamically-generated-url-here.com" class="img-fluid img1" alt="filename.file-extension"  />
 </div>
 ```
+## Video backgrounds
+These are always cool, [as seen here](https://nikean.org/). Credits go to [Pralish Kayastha](https://github.com/Pralish) and [his original gist](https://gist.github.com/Pralish/b1e20f7bbc5acc8fd41d6037e73ba081). 
+### General setup
++ Using the poster attribute causes the video to show up instantly after it finishes downloading.
++ Use both webm and mp4 format to support different browsers and devices
++ Convert your video to webm format. It reduces the size significantly
+ 
++ Wrap the video element with a container  
+
+``` html
+    <div id="video-container">
+	<video id="video" muted autoplay playsinline>
+        	<source src=" {{ cms:file_link 38 }}" type="video/webm">
+        	<source src="{{ cms:file_link 4 }}" type="video/mp4">
+	</video>
+    </div>
+```
++ Add background image to the container
+
+``` css
+#video-container {
+  background-image: url("{{ cms:file_link 34}}");
+  background-size: cover;
+}	
+```
+
++ Set the video's opacity to 0 and add your desired transition ;
+
+``` css
+#video {
+  opacity: 0;               
+  transition: opacity 2s ease;    
+}
+```
+
++ Add an event listener for the play event (that is triggered automatically because of `autoplay` and `playsinline`). Change the opacity when the event is triggered.
+
+``` js
+$("#video").bind('play', function (e) {
+   $("#video").css('opacity', 1.0);
+});
+```
+### making it work on Safari (desktop & mobile)
++ Safari might not autoplay the video. One of the workarounds would be to use the <img> tag.
++ Note: No other browsers support video url in img tag.
+
+
++ Add an img tag with the video url as it's src inside the video container. 
+
+``` html
+    <div id="video-container">
+	      <video id="video" muted autoplay playsinline>
+        	  <source src=" {{ cms:file_link 38 }}" type="video/webm">
+        	  <source src="{{ cms:file_link 4 }}" type="video/mp4">
+	      </video>
+        <img id="img-tag" class="h-100 w-100" style="object-fit: cover;" src="{{ cms:file_link 4 }}">  
+    </div>
+```
+
++ Create a function to toggle between video and img based on the browser. 
+
+``` js
+function browserDetection() {
+    if (navigator.userAgent.search("Safari") >= 0 && navigator.userAgent.search("Chrome") < 0) {
+        document.getElementById('video').style.display= "none";
+    } else {
+        document.getElementById('img-tag').style.display= "none";
+    }     
+}  
+   
+  browserDetection();
+
+```
