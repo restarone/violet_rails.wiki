@@ -100,3 +100,8 @@ function browserDetection() {
   browserDetection();
 
 ```
+## Call to Actions
+These are built in templated form helpers with recapcha protection. [See example here](https://nikean.org/contact). In your HTML, you can render one of these forms by their ID (check the table under call to actions to copy the snippet specific to your application)
+``` ruby
+{{ cms:helper render_call_to_action, 1 }}
+```
