@@ -55,6 +55,9 @@ docker-compose run --rm solutions_test rails test
 # or
 ./run_tests.sh
 ```
+## Web console stuff
+To view application routes: 
+visit `http://somesubdomain.lvh.me:5250/rails/info/routes`
 ## Deploying the app
 clear assets from docker
 ``` bash
