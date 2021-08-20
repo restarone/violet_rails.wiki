@@ -105,3 +105,28 @@ These are built in templated form helpers with recapcha protection. [See example
 ``` ruby
 {{ cms:helper render_call_to_action, 1 }}
 ```
+## Searching website pages
+Page content search responses can be delivered over AJAX or HTML. We will cover the AJAX solution first.
+* To render a search field, use the following helper in your HTML. The second argument is a boolean for AJAX = true/false. We will pass true to submit the form over AJAX :
+``` ruby
+{{ cms:helper render_search_field, true }}
+```
+* next, add a search handler with an inline script or under the Javascript section in your layout
+``` javascript
+const onSearchFormSubmit = (e) => {
+  e.preventDefault()
+  $.ajax({
+    type: e.target.getAttribute('method'),
+    url: e.target.getAttribute('action'),
+    data: { query: e.target.value },
+    success(data) {
+      // handle the response from the endpoint
+      console.log(data);
+      return false;
+    },
+    error(data) {
+      console.log(data);
+    }
+  })
+ }
+```
