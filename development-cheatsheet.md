@@ -55,6 +55,10 @@ docker-compose run --rm solutions_test rails test
 # or
 ./run_tests.sh
 ```
+precompile assets manually: 
+``` bash
+docker-compose run --rm solutions_app rails assets:precompile
+```
 ## Web console stuff
 To view application routes: 
 visit `http://somesubdomain.lvh.me:5250/rails/info/routes`
