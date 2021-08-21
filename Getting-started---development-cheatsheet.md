@@ -28,6 +28,11 @@ docker-compose run --rm solutions_app rails db:seed
 ``` bash
 docker-compose run --rm solutions_app rails assets:precompile
 ```
+## create your user and subdomain
+after setting up your app, follow the instructions here to set up your user account and first subdomain: https://github.com/restarone/violet_rails/wiki/First-time-setup-script-(after-deployment---after-setting-up-dev-environment)
+
+## visit the app
+visit `lvh.me:5250` or `localhost:5250` to see your app! Once you start creating different subdomains, you will be able to access them under `yoursubdomain.lvh.me:5250`
 ## common commands 
 running a console
 ``` bash
@@ -52,8 +57,6 @@ docker-compose stop solutions_app \
 ## Web console stuff
 To view application routes: 
 visit `http://somesubdomain.lvh.me:5250/rails/info/routes`
-## create your user and subdomain
-after setting up your app, follow the instructions here to setup your user account and first subdomain: https://github.com/restarone/violet_rails/wiki/First-time-setup-script-(after-deployment---after-setting-up-dev-environment)
 
 ## Staging deployment cheatsheet
 ### cleaning out the staging database
