@@ -1,7 +1,7 @@
 # Running the app
 ## Set ENV variables
 View the latest [Github CI configuration file](https://github.com/restarone/violet_rails/blob/master/ci_env.cfg), and use that as a baseline.
-Create 2 files to set the variables at the application root called `.env.development` / `.env.test`
+Create 2 files to set the variables at the application root called `.env.development` / `.env.test`. Since we are using docker in development, the following basic configuration will work right out of the box. Copy paste it into your `.env.development` / `.env.test` files
 ``` bash
 RAILS_ENV=development
 DATABASE_HOST=solutions_db
@@ -28,11 +28,11 @@ docker-compose run --rm solutions_app rails db:seed
 ``` bash
 docker-compose run --rm solutions_app rails assets:precompile
 ```
-## create your user and subdomain
-after setting up your app, follow the instructions here to set up your user account and first subdomain: https://github.com/restarone/violet_rails/wiki/User-and-domain-setup-scripts
-
 ## visit the app
-visit `lvh.me:5250` or `localhost:5250` to see your app! Once you start creating different subdomains, you will be able to access them under `yoursubdomain.lvh.me:5250`
+* visit `lvh.me:5250` or `localhost:5250` to see your app! To Login use the following credentials (created by seeds.rb)
+* user: violet@rails.com
+* password: 123456
+** contt
 ## common commands 
 running a console
 ``` bash
