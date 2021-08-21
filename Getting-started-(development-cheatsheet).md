@@ -29,9 +29,14 @@ docker-compose run --rm solutions_app rails db:seed
 docker-compose run --rm solutions_app rails assets:precompile
 ```
 ## visit the app
-* visit `lvh.me:5250` or `localhost:5250` to see your app! To Login use the following credentials (created by seeds.rb)
+visit `lvh.me:5250` or `localhost:5250` to see your app!
+* To Login, visit `lvh.me:5250/admin` use the following credentials (created by seeds.rb)
 * user: `violet@rails.com`
 * password: `123456`
+## domain admin vs subdomain admin
+There are 2 admin tiers. Domain admins (aka global admin) can control all the subdomains in an app. Subdomain admins are confined to managing their own subdomain. 
+* to access the subdomain admin, visit `lvh.me:5250/admin` or `subdomain.lvh.me:5250/admin`
+* to access domain admin visit `lvh.me:5250/sysadmin`
 
 ## common commands 
 running a console
