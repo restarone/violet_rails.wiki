@@ -88,9 +88,16 @@ SELECT pg_terminate_backend(pg_stat_activity.pid)
 FROM pg_stat_activity
 WHERE pg_stat_activity.datname = 'violet_staging';
 ```
-### Useful capistrano deploy commands
-If you are running parts of the app outside of docker (ie; capistrano deploy), you will need to stub out your own postgres db connection in database.yml like this: 
+### capistrano deploy tips
+If you are running parts of the app outside of docker (ie; capistrano deploy), you will need to specify a local postgres DB connection that is available for activerecord to hook into. Temporarily replace the contents of database.yml with the following (replace the `database` `username` and `password` with the credentials for your local postgres database:
 ``` yml
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  # For details on connection pooling, see Rails configuration guide
+  # https://guides.rubyonrails.org/configuring.html#database-pooling
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+
 development:
   <<: *default
   host: localhost
@@ -98,6 +105,31 @@ development:
   database: solutions_development
   username: postgres
   password: postgres
+
+test:
+  <<: *default
+  host: localhost
+  port: 5432
+  database: solutions_development
+  username: postgres
+  password: postgres
+
+staging:
+  <<: *default
+  host: localhost
+  port: 5432
+  database: solutions_development
+  username: postgres
+  password: postgres
+
+production:
+  <<: *default
+  host: localhost
+  port: 5432
+  database: solutions_development
+  username: postgres
+  password: postgres
+
 ```
 clear assets from docker
 ``` bash
