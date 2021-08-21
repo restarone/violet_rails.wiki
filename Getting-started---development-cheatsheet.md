@@ -46,6 +46,12 @@ docker-compose run --rm solutions_test rails test
 # to run a single test 
 docker-compose run --rm solutions_test rails test path/to/test
 ```
+## debugging with byebug/pry
+Make sure you have `docker-compose up` running the app in a separate terminal window and run
+``` bash
+docker attach solutions_app
+```
+Now you will see your rails log and it will let you use byebug/pry when you hit your breakpoints
 ## Clean up (gem cache clear)
 teardown, further reading: https://stackoverflow.com/questions/34658836/docker-is-in-volume-in-use-but-there-arent-any-docker-containers
 ``` bash
