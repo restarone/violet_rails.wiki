@@ -67,6 +67,9 @@ deploy to environment
 ``` bash
 BRANCH=branch bundle exec cap staging deploy
 ```
+## create your user and subdomain
+after setting up your app, follow the instructions here to setup your user account and first subdomain: https://github.com/restarone/violet_rails/wiki/First-time-setup-script-(after-deployment---after-setting-up-dev-environment)
+
 ## cleaning out the staging database
 connect to psql
 ``` bash
