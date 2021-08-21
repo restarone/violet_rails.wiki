@@ -1,19 +1,7 @@
 # Running the app
-## pick the correct database configuration for your system (the default configuration is for Docker/Production)
-If you are running parts of the app outside of docker (ie; capistrano deploy), you will need to stub out your own postgres db connection in database.yml like this: 
-``` yml
-development:
-  <<: *default
-
-
-  host: localhost
-  port: 5432
-  database: solutions_development
-  username: postgres
-  password: postgres
-```
 ## Set ENV variables
-View the latest [Github CI configuration file](https://github.com/restarone/violet_rails/blob/master/ci_env.cfg), and use that as a baseline to set these in the application root called `.env.development` / `.env.test`
+View the latest [Github CI configuration file](https://github.com/restarone/violet_rails/blob/master/ci_env.cfg), and use that as a baseline.
+Create 2 files to set the variables at the application root called `.env.development` / `.env.test`
 ``` bash
 RAILS_ENV=development
 DATABASE_HOST=solutions_db
@@ -36,13 +24,9 @@ docker-compose run --rm solutions_app rails db:create
 docker-compose run --rm solutions_app rails db:migrate
 docker-compose run --rm solutions_app rails db:seed
 ```
-## Clean up (gem cache clear)
-teardown, further reading: https://stackoverflow.com/questions/34658836/docker-is-in-volume-in-use-but-there-arent-any-docker-containers
+## Precompile assets 
 ``` bash
-docker-compose stop solutions_app \                                                                                                                                                              
-&& docker-compose rm -f solutions_app \
-&& docker-compose build \
-&& docker-compose up -d solutions_app
+docker-compose run --rm solutions_app rails assets:precompile
 ```
 ## common commands 
 running a console
@@ -54,27 +38,25 @@ running the test suite
 docker-compose run --rm solutions_test rails test
 # or
 ./run_tests.sh
+# to run a single test 
+docker-compose run --rm solutions_test rails test path/to/test
 ```
-precompile assets manually: 
+## Clean up (gem cache clear)
+teardown, further reading: https://stackoverflow.com/questions/34658836/docker-is-in-volume-in-use-but-there-arent-any-docker-containers
 ``` bash
-docker-compose run --rm solutions_app rails assets:precompile
+docker-compose stop solutions_app \                                                                                                                                                              
+&& docker-compose rm -f solutions_app \
+&& docker-compose build \
+&& docker-compose up -d solutions_app
 ```
 ## Web console stuff
 To view application routes: 
 visit `http://somesubdomain.lvh.me:5250/rails/info/routes`
-## Deploying the app
-clear assets from docker
-``` bash
-docker-compose run --rm solutions_app rails assets:clobber
-```
-deploy to environment
-``` bash
-BRANCH=branch bundle exec cap staging deploy
-```
 ## create your user and subdomain
 after setting up your app, follow the instructions here to setup your user account and first subdomain: https://github.com/restarone/violet_rails/wiki/First-time-setup-script-(after-deployment---after-setting-up-dev-environment)
 
-## cleaning out the staging database
+## Staging deployment cheatsheet
+### cleaning out the staging database
 connect to psql
 ``` bash
 psql -h ec2-3-83-199-128.compute-1.amazonaws.com -p 5432 -d postgres -U postgres
@@ -86,4 +68,23 @@ REVOKE CONNECT ON DATABASE violet_staging FROM public;
 SELECT pg_terminate_backend(pg_stat_activity.pid)
 FROM pg_stat_activity
 WHERE pg_stat_activity.datname = 'violet_staging';
+```
+### Useful capistrano deploy commands
+If you are running parts of the app outside of docker (ie; capistrano deploy), you will need to stub out your own postgres db connection in database.yml like this: 
+``` yml
+development:
+  <<: *default
+  host: localhost
+  port: 5432
+  database: solutions_development
+  username: postgres
+  password: postgres
+```
+clear assets from docker
+``` bash
+docker-compose run --rm solutions_app rails assets:clobber
+```
+deploy to environment
+``` bash
+BRANCH=branch bundle exec cap staging deploy
 ```
