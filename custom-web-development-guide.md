@@ -118,8 +118,9 @@ const onSearchFormSubmit = (e) => {
   e.preventDefault()
   $.ajax({
     type: e.target.getAttribute('method'),
-    url: e.target.getAttribute('action'),
+    url: `${e.target.getAttribute('action')}.json`,
     data: { query: e.target.value },
+    dataType: 'json',
     success(data) {
       // handle the response from the endpoint
       console.log(data);
