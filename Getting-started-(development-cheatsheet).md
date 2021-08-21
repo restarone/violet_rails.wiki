@@ -52,6 +52,11 @@ Make sure you have `docker-compose up` running the app in a separate terminal wi
 docker attach solutions_app
 ```
 Now you will see your rails log and it will let you use byebug/pry when you hit your breakpoints
+## catching emails
+To view the emails sent by the app in development mode, we use mailcatcher. Visit the following URL to see what emails have been sent from the app: 
+```
+http://localhost:1080/
+```
 ## Clean up (gem cache clear)
 teardown, further reading: https://stackoverflow.com/questions/34658836/docker-is-in-volume-in-use-but-there-arent-any-docker-containers
 ``` bash
