@@ -30,9 +30,9 @@ docker-compose run --rm solutions_app rails assets:precompile
 ```
 ## visit the app
 * visit `lvh.me:5250` or `localhost:5250` to see your app! To Login use the following credentials (created by seeds.rb)
-* user: violet@rails.com
-* password: 123456
-** contt
+* user: `violet@rails.com`
+* password: `123456`
+
 ## common commands 
 running a console
 ``` bash
