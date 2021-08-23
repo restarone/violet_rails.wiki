@@ -114,10 +114,11 @@ These are built in templated form helpers with recapcha protection. [See example
 ``` javascript
 const onSearchFormSubmit = (e) => {
   e.preventDefault()
+  query = $(e.target).find('input[type=text]').val()
   $.ajax({
     type: e.target.getAttribute('method'),
-    url: `${e.target.getAttribute('action')}.json`,
-    data: { query: e.target.value },
+    url: e.target.getAttribute('action'),
+    data: { query: query },
     dataType: 'json',
     success(data) {
       // handle the response from the endpoint
@@ -129,4 +130,21 @@ const onSearchFormSubmit = (e) => {
     }
   })
  }
+```
+* in the above example we are using the form to call the handler directly, if you'd like to be more adventurous you can skip the form and use ajax only:
+``` javascript
+$.ajax({
+  type: 'POST,
+  url: '/query',
+  data: { query: yourQueryHere },
+  dataType: 'json',
+  success(data) {
+    // handle the response from the endpoint
+    console.log(data);
+    return false;
+  },
+  error(data) {
+    console.log(data);
+  }
+})
 ```
