@@ -134,12 +134,11 @@ const onSearchFormSubmit = (e) => {
 * in the above example we are using the form to call the handler directly, if you'd like to be more adventurous you can skip the form and use ajax only:
 ``` javascript
 $.ajax({
-  type: 'POST,
+  type: 'POST',
   url: '/query',
-  data: { query: yourQueryHere },
+  data: { query: "test" },
   dataType: 'json',
   success(data) {
-    // handle the response from the endpoint
     console.log(data);
     return false;
   },
