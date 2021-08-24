@@ -147,3 +147,6 @@ $.ajax({
   }
 })
 ```
+### styling search results
+Each page has a preview content form. Enter your HTML markup there and the API will return it in the response
+![Screenshot from 2021-08-23 20-12-46](https://user-images.githubusercontent.com/35935196/130535373-d43b8b7b-d554-4952-b6f6-351c48922a8a.png)
