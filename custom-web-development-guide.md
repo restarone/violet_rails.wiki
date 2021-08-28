@@ -151,8 +151,8 @@ $.ajax({
 Each page has a preview content form. Enter your HTML markup there and the API will return it in the response
 ![Screenshot from 2021-08-23 20-12-46](https://user-images.githubusercontent.com/35935196/130535373-d43b8b7b-d554-4952-b6f6-351c48922a8a.png)
 ## Active links
-Active links highlight the page the user is on in the `navbar` tab.
-Add this to your navbar snippet. Credits go to [Pralish Kayastha](https://github.com/Pralish) and [his original gist](https://gist.github.com/Pralish/3d46e6f3f757722713ddb562dd4859e2). 
+Active links highlight the page the user is on in the navbar tab.
+Add this to your `navbar` snippet. Credits go to [Pralish Kayastha](https://github.com/Pralish) and [his original gist](https://gist.github.com/Pralish/3d46e6f3f757722713ddb562dd4859e2). 
 
 ```html
 <script>
