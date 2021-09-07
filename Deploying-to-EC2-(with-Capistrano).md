@@ -24,8 +24,24 @@ sudo apt install redis-server -y
 
 sudo apt-get install nginx -y
 ```
-## RDS is strongly recommended. but if you want to install postgres on the same server for testing purposes...
-You can do so by following the gist here: https://gist.github.com/donrestarone/c1c7ca2e289313e757c2f8ef98c6aa86
+## Database setup (RDS)
+connect to the server as the default postgres user 
+``` bash
+psql -h endpoint.compute-1.amazonaws.com -p 5432 -d postgres -U postgres
+```
+Create a new user for the application and assign a strong password
+``` SQL
+CREATE ROLE username;
+ALTER ROLE  username  WITH LOGIN;
+ALTER USER  username  CREATEDB;
+ALTER USER  username  WITH PASSWORD 'passwordhere';
+```
+create the database
+``` bash
+psql -h endpoint.amazonaws.com -p 5432 -U username -d postgres -c 'CREATE DATABASE violet_production'
+```
+
+If you want to setup your own postgres server on EC2 you can follow the documentation here: https://gist.github.com/donrestarone/c1c7ca2e289313e757c2f8ef98c6aa86
  
 
 ## allow ubuntu to write to /var/www
@@ -45,24 +61,6 @@ After creation, copy paste the configurations found in the repository (eg: confi
 cd /var/www/violet/shared/config
 touch cable.yml database.yml secrets.yml  storage.yml webpacker.yml sidekiq.yml
 ```
-## setup the postgres user
-connect to the server
-``` bash
-psql -h ec2-3-83-199-128.compute-1.amazonaws.com -p 5432 -d postgres -U postgres
-```
-create the role with permissions
-``` SQL
-CREATE ROLE violet_staging_ubuntu;
-ALTER ROLE  violet_staging_ubuntu  WITH LOGIN;
-ALTER USER  violet_staging_ubuntu  CREATEDB;
-ALTER USER  violet_staging_ubuntu  WITH PASSWORD 'passwordhere';
-```
-## creating the database
-``` bash
-psql -h ec2-3-83-199-128.compute-1.amazonaws.com -p 5432 -U violet_staging_ubuntu -d postgres -c 'CREATE DATABASE violet_staging'
-```
-
-
 ## make env variables available to the app (for rbenv and rbenv vars)
 clone the rbenv repo:
 ``` bash
