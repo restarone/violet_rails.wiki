@@ -217,6 +217,9 @@ remove the default nginx configuration
 sudo rm /etc/nginx/sites-enabled/default
 sudo rm /etc/nginx/sites-available/default
 ```
+## create the global admin and domain apex 'subdomain'
+ssh into the violet rails server, navigate to `/var/www/violet/current` and follow the guide here: https://github.com/restarone/violet_rails/wiki/User-and-domain-setup-scripts
+
 ## setup SSL and certbot
 ``` bash
 sudo apt-get install python3-certbot-nginx
@@ -226,8 +229,6 @@ sudo service nginx reload
 more info on renewing available here: https://community.letsencrypt.org/t/an-authentication-script-must-be-provided-with-manual-auth-hook/74301/2
 ```
 
-## create the global admin and domain apex 'subdomain'
-follow the guide here: https://github.com/restarone/violet_rails/wiki/User-and-domain-setup-scripts
 
 ## AWS setup
 for storage, follow the guide here: https://github.com/restarone/violet_rails/wiki/Production-AWS-setup
