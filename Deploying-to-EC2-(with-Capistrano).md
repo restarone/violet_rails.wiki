@@ -227,7 +227,7 @@ more info on renewing available here: https://community.letsencrypt.org/t/an-aut
 ```
 
 ## create the global admin and domain apex 'subdomain'
-follow the guide here: https://github.com/restarone/violet_rails/wiki/First-time-setup-script-(after-deployment) 
+follow the guide here: https://github.com/restarone/violet_rails/wiki/User-and-domain-setup-scripts
 
 ## AWS setup
 for storage, follow the guide here: https://github.com/restarone/violet_rails/wiki/Production-AWS-setup
