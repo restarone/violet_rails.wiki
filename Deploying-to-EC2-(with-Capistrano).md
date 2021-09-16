@@ -153,7 +153,7 @@ sudo systemctl status sidekiq.service
 ```
 
 ## nginx setup (/etc/nginx/sites-available/restarone.solutions.conf)
-the setup for restarone.solutions looks something like this (with SSL configuration in place). 
+the setup for restarone.solutions looks something like this (with SSL configuration in place). For more information see here: https://github.com/restarone/violet_rails/wiki/nginx-configurations
 ``` bash
 server {
     listen      80;
