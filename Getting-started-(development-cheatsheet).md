@@ -144,7 +144,7 @@ To use the application as a starting point, you will need to make a few changes 
 ``` bash
 git clone git@github.com:restarone/violet_rails.git
 ```
-follow this PR and make the necessary changes to the docker config: https://github.com/restarone/violet_rails/pull/289 and then change the docker commands to the names you specified in `docker-compose.yml`
+follow this PR and make the necessary changes to the docker config: https://github.com/restarone/violet_rails/pull/290 and then change the docker commands to the names you specified in `docker-compose.yml`
 ``` bash
 docker-compose build
 docker-compose up
@@ -152,5 +152,7 @@ docker-compose run --rm app rails db:create
 docker-compose run --rm test rails db:create
 docker-compose run --rm app rails db:migrate
 docker-compose run --rm test rails db:migrate
+# make sure docker-compose up is working and run this test: 
+docker-compose run --rm test rails test test/controllers/admin/sidekiq_controller_test.rb
 ```
 
