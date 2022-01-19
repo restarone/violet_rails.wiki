@@ -139,3 +139,18 @@ deploy to environment
 ``` bash
 BRANCH=branch bundle exec cap staging deploy
 ```
+# Using the Violet Rails template as a base
+To use the application as a starting point, you will need to make a few changes to the docker configuration. To start, clone the repo
+``` bash
+git clone git@github.com:restarone/violet_rails.git
+```
+follow this PR and make the necessary changes to the docker config: https://github.com/restarone/violet_rails/pull/289 and then change the docker commands to the names you specified in `docker-compose.yml`
+``` bash
+docker-compose build
+docker-compose up
+docker-compose run --rm app rails db:create
+docker-compose run --rm test rails db:create
+docker-compose run --rm app rails db:migrate
+docker-compose run --rm test rails db:migrate
+```
+
