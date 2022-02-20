@@ -228,7 +228,11 @@ sudo service nginx reload
 # run the above script again to renew
 more info on renewing available here: https://community.letsencrypt.org/t/an-authentication-script-must-be-provided-with-manual-auth-hook/74301/2
 ```
-
+if you dont want wildcard domain support with lets encrpy (ie your app is only hosted at; foo.example.com)
+``` bash
+sudo certbot --nginx -d your-domain.com
+sudo certbot renew
+```
 
 ## AWS setup
 for storage, follow the guide here: https://github.com/restarone/violet_rails/wiki/Production-AWS-setup
