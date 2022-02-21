@@ -40,7 +40,7 @@
 
 3. **KNOWN_HOSTS**
 
-- Copy the response of following command to KNOWN_HOSTS secret on github
+- Copy the response of following command to KNOWN_HOSTS secret on github (run this command on your local machine)
 
   > ssh-keyscan -H HOST
 
