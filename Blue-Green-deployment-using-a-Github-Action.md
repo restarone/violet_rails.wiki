@@ -28,7 +28,7 @@ First draft published by Pralish Kayastha: https://github.com/restarone/violet_r
 - Encrypt your private key with a strong password. Please use these options, otherwise this action may not be able to decrypt your key.
   > $ openssl enc -aes-256-cbc -md sha512 -salt -in ~/.ssh/id_rsa -out deploy_id_rsa_enc -k "PASSWORD" -a -pbkdf2
  
-- Copy the content of deploy_id_rsa_enc file to ENC_RSA_KEY_VAL on github
+- Copy the content of deploy_id_rsa_enc file to DEPLOY_ID_RSA_ENC on github
 
 <br>
 
