@@ -50,4 +50,4 @@
 
 4. **SSH_PRIVATE_KEY**
 
-   Private key from the target machine
+   Private key from the target machine (`~/.ssh/id_rsa`)
