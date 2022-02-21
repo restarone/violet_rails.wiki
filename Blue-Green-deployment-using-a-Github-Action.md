@@ -14,7 +14,7 @@
 
 1. **DEPLOY_ID_RSA_ENC**
 
-- Generate SSH keys on the target machine
+- Generate SSH keys on the target machine (use the default place to save with no passphrase)
 
   > $ ssh-keygen
  
