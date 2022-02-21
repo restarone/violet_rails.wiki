@@ -1,0 +1,51 @@
+@donrestarone , I have finished working on this feature. We will need to create 'staging' and 'production' environment  on github and add these secrets on each environment.
+
+<img width="834" alt="Screen Shot 2022-02-10 at 11 16 00 PM" src="https://user-images.githubusercontent.com/50227291/153464593-30de5239-d562-4d03-9a50-aba974f4f947.png">
+
+
+## Steps:
+
+### Create ‘staging’ and ‘production’ environment on github repo:
+
+> Settings / Environment / New environment
+
+
+### Add following secrets on each environment
+
+1. **DEPLOY_ID_RSA_ENC**
+
+- Generate SSH keys on the target machine
+
+  > $ ssh-keygen
+ 
+- Export public key to the authorized_keys to allow the usage of this keypair to login
+  > $ cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
+ 
+- Add public key from ~/.ssh/id_rsa.pub to your repository's deployment keys via Settings / Deploy keys / Add
+ 
+- Encrypt your private key with a strong password. Please use these options, otherwise this action may not be able to decrypt your key.
+  > $ openssl enc -aes-256-cbc -md sha512 -salt -in ~/.ssh/id_rsa -out deploy_id_rsa_enc -k "PASSWORD" -a -pbkdf2
+ 
+- Copy the content of deploy_id_rsa_enc file to ENC_RSA_KEY_VAL on github
+
+<br>
+
+2. **DEPLOY_ENC_KEY**
+
+-  Password used to encrypt the private key 
+
+<br>
+
+3. **KNOWN_HOSTS**
+
+- Copy the response of following command to KNOWN_HOSTS secret on github
+
+  > ssh-keyscan -H HOST
+
+  Replace HOST with target machine ip or hostname
+
+<br>
+
+4. **SSH_PRIVATE_KEY**
+
+   Private key from the target machine
