@@ -21,7 +21,9 @@
 - Export public key to the authorized_keys to allow the usage of this keypair to login
   > $ cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
  
-- Add public key from ~/.ssh/id_rsa.pub to your repository's deployment keys via Settings / Deploy keys / Add
+- Add public key from ~/.ssh/id_rsa.pub to your repository's deployment keys via Settings / Deploy keys / Add by `cat`'ing out the public key
+
+  > $ cat ~/.ssh/id_rsa.pub
  
 - Encrypt your private key with a strong password. Please use these options, otherwise this action may not be able to decrypt your key.
   > $ openssl enc -aes-256-cbc -md sha512 -salt -in ~/.ssh/id_rsa -out deploy_id_rsa_enc -k "PASSWORD" -a -pbkdf2
