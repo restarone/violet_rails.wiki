@@ -1,4 +1,4 @@
-@donrestarone , I have finished working on this feature. We will need to create 'staging' and 'production' environment  on github and add these secrets on each environment.
+First draft published by Pralish Kayastha: https://github.com/restarone/violet_rails/pull/297
 
 <img width="834" alt="Screen Shot 2022-02-10 at 11 16 00 PM" src="https://user-images.githubusercontent.com/50227291/153464593-30de5239-d562-4d03-9a50-aba974f4f947.png">
 
