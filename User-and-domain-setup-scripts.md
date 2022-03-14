@@ -1,3 +1,10 @@
+Open a Rails console by running: 
+``` bash
+rails c
+# or
+docker-compose run --rm solutions_app rails c
+```
+
 ``` ruby
 Subdomain.unsafe_bootstrap_root_domain
 Subdomain.unsafe_bootstrap_www_subdomain
