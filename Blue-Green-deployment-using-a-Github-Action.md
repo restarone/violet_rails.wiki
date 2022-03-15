@@ -51,3 +51,5 @@ First draft published by Pralish Kayastha: https://github.com/restarone/violet_r
 4. **SSH_PRIVATE_KEY**
 
    Private key from the target machine (`~/.ssh/id_rsa`)
+
+5. [AWS only] For temporarily allow-listing the GitHub actions IP address on AWS, add the following values: `AWS_ACCESS_KEY_ID`, `AWS_REGION`, `AWS_SECRET_ACCESS_KEY`, `AWS_SECURITY_GROUP_ID`
