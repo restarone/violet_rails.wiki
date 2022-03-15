@@ -53,3 +53,30 @@ First draft published by Pralish Kayastha: https://github.com/restarone/violet_r
    Private key from the target machine (`~/.ssh/id_rsa`)
 
 5. [AWS only] For temporarily allow-listing the GitHub actions IP address on AWS, add the following values: `AWS_ACCESS_KEY_ID`, `AWS_REGION`, `AWS_SECRET_ACCESS_KEY`, `AWS_SECURITY_GROUP_ID`
+
+
+Required AWS Security Group (comma separated if multiple).
+
+``` json
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "UpdateIngress",
+            "Effect": "Allow",
+            "Action": [
+                "ec2:RevokeSecurityGroupIngress",
+                "ec2:AuthorizeSecurityGroupIngress"
+            ],
+            "Resource": "arn:aws:ec2:your-region:your-account-id:security-group/your-security-group-id"
+        },
+        {
+            "Sid": "DescribeGroups",
+            "Effect": "Allow",
+            "Action": "ec2:DescribeSecurityGroups",
+            "Resource": "*"
+        }
+    ]
+}
+```
+Reference: https://github.com/marketplace/actions/aws-security-group-add-ip
