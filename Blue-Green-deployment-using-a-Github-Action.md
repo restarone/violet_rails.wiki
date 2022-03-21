@@ -81,5 +81,17 @@ Required AWS Security Group (comma separated if multiple).
         }
     ]
 }
+
 ```
 Reference: https://github.com/marketplace/actions/aws-security-group-add-ip
+
+### Clients/Production Servers
+- Deploy to multiple servers when merged to master/main
+- Create a repository secret named `CLIENT_ENVS`
+  > Settings / Security / Secrets / Actions / New Repository Secret 
+- List the production environments (separated by `,`) you want to deploy to, when changes are merged to master.
+
+<img width="898" alt="Screen Shot 2022-03-21 at 11 33 46 AM" src="https://user-images.githubusercontent.com/50227291/159214804-49a63a8f-54f2-4bd7-acf5-0927da0591c8.png">
+
+- Note: environment names must match the environments under 
+  > Settings / Environment 
