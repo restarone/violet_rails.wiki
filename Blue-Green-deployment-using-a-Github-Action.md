@@ -11,7 +11,7 @@ First draft published by Pralish Kayastha: https://github.com/restarone/violet_r
 
 
 ### Add following secrets on each environment
-1.**SERVER_IP**
+1. **SERVER_IP**
 - Ip address of the target machine
 <br/>
 
