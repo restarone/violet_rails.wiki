@@ -11,8 +11,11 @@ First draft published by Pralish Kayastha: https://github.com/restarone/violet_r
 
 
 ### Add following secrets on each environment
+1.**SERVER_IP**
+- Ip address of the target machine
+<br/>
 
-1. **DEPLOY_ID_RSA_ENC**
+2. **DEPLOY_ID_RSA_ENC**
 
 - Generate SSH keys on the target machine (use the default place to save with no passphrase)
 
@@ -32,13 +35,13 @@ First draft published by Pralish Kayastha: https://github.com/restarone/violet_r
 
 <br>
 
-2. **DEPLOY_ENC_KEY**
+3. **DEPLOY_ENC_KEY**
 
 -  Password used to encrypt the private key 
 
 <br>
 
-3. **KNOWN_HOSTS**
+4. **KNOWN_HOSTS**
 
 - Copy the response of following command to KNOWN_HOSTS secret on github (run this command on your local machine)
 
@@ -48,11 +51,11 @@ First draft published by Pralish Kayastha: https://github.com/restarone/violet_r
 
 <br>
 
-4. **SSH_PRIVATE_KEY**
+5. **SSH_PRIVATE_KEY**
 
    Private key from the target machine (`~/.ssh/id_rsa`)
 
-5. [AWS only] For temporarily allow-listing the GitHub actions IP address on AWS, add the following values: `AWS_ACCESS_KEY_ID`, `AWS_REGION`, `AWS_SECRET_ACCESS_KEY`, `AWS_SECURITY_GROUP_ID`
+6. [AWS only] For temporarily allow-listing the GitHub actions IP address on AWS, add the following values: `AWS_ACCESS_KEY_ID`, `AWS_REGION`, `AWS_SECRET_ACCESS_KEY`, `AWS_SECURITY_GROUP_ID`
 
 
 Required AWS Security Group (comma separated if multiple).
