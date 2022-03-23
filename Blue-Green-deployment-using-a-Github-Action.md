@@ -5,7 +5,7 @@ First draft published by Pralish Kayastha: https://github.com/restarone/violet_r
 
 ## Steps:
 
-### Create ‘staging’ and ‘production’ environment on github repo:
+### Create ‘staging’ environment on github repo:
 
 > Settings / Environment / New environment
 
