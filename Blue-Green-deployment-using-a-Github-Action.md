@@ -16,7 +16,7 @@ First draft published by Pralish Kayastha: https://github.com/restarone/violet_r
 <br/>
 
 2. **BRANCH**
-- The name of branch you want to deploy to the environment. Default: master
+- Name of the branch that you want to deploy to the environment. Default: master
 <br/>
 
 3. **DEPLOY_ID_RSA_ENC**
