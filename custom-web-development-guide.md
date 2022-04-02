@@ -1,5 +1,15 @@
 Since Violet Rails uses ComfortableMexicanSofa as a CMS, This guide is based on: https://github.com/comfy/comfortable-mexican-sofa/
 
+## The editor
+The editor is powered by Redactor 2 (by Imperavi), and features 2 modes. WSIWYG for editing text, and code-mode for well-- code editing.
+### WSIWYG mode (default)
+In this mode you can change text easily, but to make adjustments to the layout, colours or HTML/CSS/Javascript, you will need to click on the code button. 
+<img width="1155" alt="Screen Shot 2022-04-02 at 11 49 48 AM" src="https://user-images.githubusercontent.com/35935196/161390896-2cf513b2-9faa-4958-9e89-4db8d79b0918.png">
+#### Switching to HTML/CSS/Javascript source
+Clicking on the button pointed out below will toggle between HTML and WSIWYG modes
+<img width="1157" alt="Screen Shot 2022-04-02 at 11 49 55 AM" src="https://user-images.githubusercontent.com/35935196/161390970-e25556fb-0d9b-4aca-82d6-fc8eed5ffa08.png">
+
+
 ## CSS and styling
 Bootstrap 4 and jQuery are included out of the box. To override Bootstrap styles, use the default layout. To write custom CSS you can use <style> tags on pages where you need custom styling. So for example, you can set a custom CSS class like this below: 
 ``` html
