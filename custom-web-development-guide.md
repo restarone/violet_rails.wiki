@@ -15,6 +15,8 @@ Bootstrap 4 and jQuery are included out of the box. To override Bootstrap styles
 This will set the background to a file that is in the CMS (notice the single quotes wrapping the snippet `{{ cms:file_link 30 }}`
 
 ## linking assets
+<img width="1441" alt="Screen Shot 2022-04-02 at 11 44 34 AM" src="https://user-images.githubusercontent.com/35935196/161390725-30fa2e09-45e3-411d-a0a5-b5e9e143b2da.png">
+
 To safely link assets, without redactor -- well, redacting your code. Follow this pattern in your HTML (note the 5 is the ID of the file you want to link): 
 ``` html
 <div class="container">
