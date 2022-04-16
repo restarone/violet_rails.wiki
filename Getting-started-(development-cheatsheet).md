@@ -19,6 +19,7 @@ docker-compose up
 docker attach solutions_app
 ```
 ## create the database
+To see what data was seeded, view the seeds file in `db/seeds.rb`
 ```  bash
 docker-compose run --rm solutions_app rails db:create
 docker-compose run --rm solutions_app rails db:migrate
