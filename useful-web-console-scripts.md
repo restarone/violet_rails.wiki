@@ -1,4 +1,5 @@
 # Web console cheatsheet
+![Screenshot from 2022-04-17 17-06-57](https://user-images.githubusercontent.com/35935196/163732113-3e059e0c-751b-4602-9217-8c57b75947cb.png)
 
 ### View total domain storage usage
 ``` ruby
