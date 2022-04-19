@@ -1,4 +1,4 @@
-# Configure Mailgun
+## Overview
 
 Violet Rails includes out of the box support for sending and receiving email through Mailgun. Each subdomain name maps to an email address. Eg: help.example.com would have an email address help@example.com
 
