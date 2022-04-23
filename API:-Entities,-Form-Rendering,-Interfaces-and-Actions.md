@@ -3,6 +3,26 @@ Violet Rails includes a flexible and powerful graph-based (JSON) object modellin
 
 ***
 
+## Capabilities
+
+### Define custom entities 
+Used for implementing flexible schemas for CRUD (create, read, update, delete) operations. 
+<img width="1158" alt="Screen Shot 2022-04-23 at 11 26 28 AM" src="https://user-images.githubusercontent.com/35935196/164913482-c5e36035-1bc3-4bb5-9330-9cb70ee0665c.png">
+
+### Render Forms with client-side validations
+Define your form primitives in JSON with support for: file uploads, rich text, validations and and recapcha
+<img width="1130" alt="Screen Shot 2022-04-23 at 11 43 56 AM" src="https://user-images.githubusercontent.com/35935196/164913358-6398b9d3-e9f5-45dd-a730-2ae54e0afbf7.png">
+
+### Perform actions 
+a flexible strategy for performing actions like a redirect to another page when a user submits a form, to grabbing data from an external system.
+<img width="1158" alt="Screen Shot 2022-04-23 at 11 29 12 AM" src="https://user-images.githubusercontent.com/35935196/164913582-f3b63b64-b287-443a-aa82-a6ae7801a21e.png">
+
+Here's a recipe for an action that sends a message to Discord when a form is submitted:
+<img width="1156" alt="Screen Shot 2022-04-23 at 11 57 16 AM" src="https://user-images.githubusercontent.com/35935196/164913671-22af92cc-ff01-4873-b96a-3a473a0d9151.png">
+
+### Connect external systems to Violet Rails
+
+
 ## Definitions
 
 1. `API Namespace`: This is the main object. Used to represent a resource, for example Users. It defines the data model along with any non-primitive attributes (file attachments, rich text etc) the model can have. 
