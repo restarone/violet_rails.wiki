@@ -11,6 +11,8 @@ Used for implementing flexible schemas for CRUD (create, read, update, delete) o
 
 ### Render Forms with client-side validations
 Define your form primitives in JSON with support for: file uploads, rich text, validations and and recapcha
+<img width="1158" alt="Screen Shot 2022-04-23 at 11 26 28 AM" src="https://user-images.githubusercontent.com/35935196/164943599-38c68996-f64f-498e-95dd-4df328355d77.png">
+Once you define your form (backed by a model), you will see it rendered in real time
 <img width="1130" alt="Screen Shot 2022-04-23 at 11 43 56 AM" src="https://user-images.githubusercontent.com/35935196/164913358-6398b9d3-e9f5-45dd-a730-2ae54e0afbf7.png">
 
 ### Perform actions 
@@ -21,6 +23,18 @@ Here's a recipe for an action that sends a message to Discord when a form is sub
 <img width="1156" alt="Screen Shot 2022-04-23 at 11 57 16 AM" src="https://user-images.githubusercontent.com/35935196/164913671-22af92cc-ff01-4873-b96a-3a473a0d9151.png">
 
 ### Connect external systems to Violet Rails
+To query Violet Rails from a different application, you have two options. There is a REST and GraphQL interface, both of which are available with or without authentication (if you don't use authentication you won't have write access). 
+<img width="1083" alt="Screen Shot 2022-04-23 at 11 44 16 AM" src="https://user-images.githubusercontent.com/35935196/164943679-bf86d152-492c-4611-9153-520bd98dc690.png">
+
+<img width="1117" alt="Screen Shot 2022-04-23 at 11 44 10 AM" src="https://user-images.githubusercontent.com/35935196/164943688-0291bcdc-d1b4-49a0-a973-32247b2683f4.png">
+
+### Automation: Connecting and extracting data from external systems/API's
+Using a combination of systems, Violet Rails is able to: 
+1. Authenticate with any API
+2. Extract information from it 
+
+using a simple Ruby class defined in an External API Connection you can connect with any system using a cron or on-demand trigger. Below we have defaulted to `raise error` for the model, but you can define [a plain old ruby class as exemplified here](https://github.com/restarone/violet_rails/blob/master/test/fixtures/external_api_clients.yml#L37-L55)
+<img width="1158" alt="Screen Shot 2022-04-23 at 11 49 06 AM" src="https://user-images.githubusercontent.com/35935196/164943725-86f56d93-0400-475d-a156-e3a9efb33ab6.png">
 
 
 ## Definitions
