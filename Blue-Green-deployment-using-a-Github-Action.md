@@ -36,6 +36,7 @@ First draft published by Pralish Kayastha: https://github.com/restarone/violet_r
   > $ openssl enc -aes-256-cbc -md sha512 -salt -in ~/.ssh/id_rsa -out deploy_id_rsa_enc -k "PASSWORD" -a -pbkdf2
  
 - Copy the content of deploy_id_rsa_enc file to DEPLOY_ID_RSA_ENC on github
+  > $ cat deploy_id_rsa_enc
 
 <br>
 
