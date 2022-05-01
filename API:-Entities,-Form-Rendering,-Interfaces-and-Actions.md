@@ -19,8 +19,11 @@ Once you define your form (backed by a model), you will see it rendered in real 
 a flexible strategy for performing actions like a redirect to another page when a user submits a form, to grabbing data from an external system.
 <img width="1158" alt="Screen Shot 2022-04-23 at 11 29 12 AM" src="https://user-images.githubusercontent.com/35935196/164913582-f3b63b64-b287-443a-aa82-a6ae7801a21e.png">
 
+#### Example: Discord Bot!
+
 Here's a recipe for an action that sends a message to Discord when a form is submitted:
 <img width="1156" alt="Screen Shot 2022-04-23 at 11 57 16 AM" src="https://user-images.githubusercontent.com/35935196/164913671-22af92cc-ff01-4873-b96a-3a473a0d9151.png">
+
 
 ### Connect external systems to Violet Rails
 To query Violet Rails from a different application, you have two options. There is a REST and GraphQL interface, both of which are available with or without authentication (if you don't use authentication you won't have write access). 
