@@ -15,3 +15,7 @@ For your convenience the following one liner has been created:
 ``` ruby
 Apartment::Tenant.switch('schema'){ ApiNamespace.create!(name: 'subdomain/event',slug: 'subdomain_events',version: 1,requires_authentication: true,namespace_type: 'create-read-update-delete',properties: {    model_definition: {record_id: {type: "integer",validations: {allow_blank: false,primary_key: true,unique: true}},record_type: {type: "string",validations: {allow_blank: false}}}}) }
 ```
+
+### examples
+![Screenshot from 2022-05-01 11-56-01](https://user-images.githubusercontent.com/35935196/166154016-2b1ce5d8-9b9c-4105-8c87-c9913192415c.png)
+Since the create action is fired on the subdomain/events namespace, we can use it to talk to external services and do a variety of things. See here for an on how to [send a message to discord](https://github.com/restarone/violet_rails/wiki/API:-Entities,-Form-Rendering,-Interfaces-and-Actions#example-discord-bot) 
