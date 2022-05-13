@@ -27,7 +27,8 @@ docker-compose run --rm solutions_app rails db:create
 docker-compose run --rm solutions_app rails db:migrate
 docker-compose run --rm solutions_app rails db:seed
 ```
-## Precompile assets 
+## Precompile assets
+this step needs to be done only once and should take anywhere between 5 - 20 minutes to complete. 
 ``` bash
 docker-compose run --rm solutions_app rails assets:precompile
 ```
