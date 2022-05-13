@@ -1,7 +1,7 @@
 # Running the app
 ## Set ENV variables
-View the latest [Github CI configuration file](https://github.com/restarone/violet_rails/blob/master/ci_env.cfg), and use that as a baseline.
-Create 2 files to set the variables at the application root called `.env.development` / `.env.test`. Since we are using docker in development, the following basic configuration will work right out of the box. Copy paste it into your `.env.development` / `.env.test` files
+
+Create a file to set the variables at the application root called `.env.development`. Since we are using docker in development, the following variable set will work right out of the box. Copy paste it into your `.env.development` file.
 ``` bash
 RAILS_ENV=development
 DATABASE_HOST=solutions_db
@@ -12,6 +12,8 @@ DATABASE_PORT=5432
 APP_HOST=lvh.me:5250
 REDIS_URL=redis://solutions_redis:6379/12
 ```
+A note on ENV files/variables, they are always changing, please refer to the latest [Github CI configuration file](https://github.com/restarone/violet_rails/blob/master/ci_env.cfg) or the local [`.env.test`](https://github.com/restarone/violet_rails/blob/master/.env.test) file if you want to see the latest variables the app is using.
+
 ## build the project
 ```  bash
 docker-compose build
