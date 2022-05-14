@@ -185,3 +185,53 @@ Update your css accordingly
  color: #13aff0;
 }
 ```
+
+## Integrating with Violet Rails Automation API:
+
+### Using API Namespace to deliver an animation
+
+[Lottie](https://github.com/airbnb/lottie-web) library can be used to parse and load JSON-based animation.
+
+Create an API namespace for the animation that you want to render
+
+![create-api-namespace](https://user-images.githubusercontent.com/35935196/168428211-50b1c0ac-0017-4818-ac1f-52bc55137984.PNG)
+
+In your Javascript (in the layout, or in a page), you can make an AJAX call to fetch that animation data. The GET API endpoint for an API namespace, my_awesome_animation, would be exposed in the layout/page as `/api/1/my_awesome_animation/describe`.
+
+![url-for-fetching-json-animation-data](https://user-images.githubusercontent.com/35935196/168428213-695404b8-7c80-405f-bd5c-7dd63a1144ca.PNG)
+
+```js
+async function loadAnimation() {
+  try {
+    const animationData = await getAnimationData(
+      "/api/1/home_anim_data_desktop/describe"
+    );
+
+    const config = {
+      container: document.querySelector(".animation-container"),
+      renderer: "svg",
+      loop: false,
+      autoplay: false,
+      rendererSettings: {
+        progressiveLoad: true,
+      },
+      animationData: animationData,
+    };
+
+    lottie.loadAnimation(config);
+  } catch (error) {
+    console.error(error.message);
+  }
+}
+
+async function getAnimationData(url) {
+  try {
+    const response = await fetch(url);
+    const data = await response.json();
+    return JSON.parse(data.properties.stringified_json_animation);
+  } catch (error) {
+     console.log(error);
+  }
+}
+```
+
