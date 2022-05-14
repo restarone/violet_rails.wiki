@@ -189,6 +189,9 @@ Update your css accordingly
 ## Integrating with Violet Rails Automation API:
 
 ### Using API Namespace to deliver an animation
+Our very own `Restarone.com` uses the API system to deliver a large file after page load. See it in action here (video): 
+https://user-images.githubusercontent.com/35935196/168428398-7fc5fde4-40b4-4857-9127-0154b1c04ce7.mov
+
 
 [Lottie](https://github.com/airbnb/lottie-web) library can be used to parse and load JSON-based animation.
 
