@@ -1,5 +1,8 @@
 If you're reading this, your Violet Rails site is ready for showtime -- Congrats. This guide is aimed to make sure that your site transitions from staging to production smoothly. 
 
+# put Violet Rails in maintenance mode
+Maintenance mode is provided by Turnout, see usage here: https://github.com/biola/turnout#activation
+
 # Remove existing Nginx configuration
 Most likely, your production site will be hosted on a different domain. So you will need to remove the original nginx configuration and break the symlink between that configuration and the sites-available index. Here's an example of promoting a site from staging.restarone.com to production.restarone.com:
 ``` bash
