@@ -3,7 +3,7 @@ The source of truth for CMS related documentation is [the comfy cms wiki](https:
 ## CMS client development (HTML, CSS, JS stack)
 For a primer on using the CMS [see here](https://github.com/restarone/violet_rails/wiki/custom-web-development-guide)
 
-## CMS server development (Ruby, Rails stack)
+## Violet Rails core development (Ruby, Rails stack)
 For building on top of the CMS, [follow this guide](https://github.com/restarone/violet_rails/wiki/Getting-started-(development-cheatsheet)) to setup your local development environment.
 
 ### Generating resources
