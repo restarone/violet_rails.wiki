@@ -1,6 +1,7 @@
 # Getting started
-The source of truth for CMS related documentation is [the comfy cms wiki](https://github.com/comfy/comfortable-mexican-sofa/wiki)
+Violet Rails is a powerful platform, you have 2 ways to build on top of it.
 ## CMS client development (HTML, CSS, JS stack)
+The source of truth for CMS related documentation is [the comfy cms wiki](https://github.com/comfy/comfortable-mexican-sofa/wiki)
 For a primer on using the CMS [see here](https://github.com/restarone/violet_rails/wiki/custom-web-development-guide)
 
 ## Violet Rails core development (Ruby, Rails stack)
