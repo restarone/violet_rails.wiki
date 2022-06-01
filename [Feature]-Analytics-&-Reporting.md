@@ -1,3 +1,14 @@
+# Opting into Analytics
+Analytics & tracking are opt-in features due to privacy concerns. We as a vendor do not enable this feature out of the box. 
+## Select a data retention policy
+Before opting into analytics its advisable to choose a data retention policy (for GDPR compliance for example) by navigating to Violet Rails Admin - Web Settings and selecting how often you want the system to purge analytics related data: 
+![Screenshot from 2022-06-01 17-15-54](https://user-images.githubusercontent.com/35935196/171503193-008a84e3-c777-41ce-8486-09b30779c65f.png)
+## Enable tracking
+To enable tracking, visit Violet Rails Admin - Web Settings and mark the tracking checkbox: 
+![Screenshot from 2022-06-01 17-18-23](https://user-images.githubusercontent.com/35935196/171503544-8699785e-131d-4fae-9b99-df82a402de77.png)
+
+
+
 # Analytics
 Violet Rails bundles the definitive & battle-tested :tm:  first-party analytics gem for Rails: https://github.com/ankane/ahoy
 
