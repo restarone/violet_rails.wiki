@@ -21,7 +21,10 @@ and show analytics events grouped by name:
 
 
 
-To track custom events in the CMS, simply call `ahoy` in a script tag or in your javascript layout: 
+To track custom events in the CMS, simply call `ahoy` in a script tag or in your javascript 
+layout: 
+
+full docs: https://github.com/ankane/ahoy.js
 ``` javascript
 ahoy.track("My second event", {language: "JavaScript"});
 ```
