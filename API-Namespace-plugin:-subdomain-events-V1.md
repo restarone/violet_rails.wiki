@@ -2,7 +2,7 @@
 To understand what a plugin is, please see more on the [API system](https://github.com/restarone/violet_rails/wiki/API:-Entities,-Form-Rendering,-Interfaces-and-Actions)
 
 ## subdomain/events V1
-SUbdomain events version 1 is a service that uses the subdomain/event API Namespace to: 
+Subdomain events version 1 is a service that uses the subdomain/event API Namespace to: 
 
 1. Save events that happen on a subdomain (eg: email recieved, forum thread/post created etc)
 2. Trigger events based on the above events
