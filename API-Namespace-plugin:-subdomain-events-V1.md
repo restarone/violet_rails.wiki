@@ -17,5 +17,11 @@ Apartment::Tenant.switch('schema'){ ApiNamespace.create!(name: 'subdomain/event'
 ```
 
 ### examples
+#### The action workflow
 ![Screenshot from 2022-05-01 11-56-01](https://user-images.githubusercontent.com/35935196/166154016-2b1ce5d8-9b9c-4105-8c87-c9913192415c.png)
+
+#### Hooking into the action lifecycle
+
+![Screenshot from 2022-07-03 17-23-15](https://user-images.githubusercontent.com/35935196/177057886-f3ec1a3f-7466-42c4-8802-af6eabd72c21.png)
+
 Since the create action is fired on the subdomain/events namespace, we can use it to talk to external services and do a variety of things. See here for an on how to [send a message to discord](https://github.com/restarone/violet_rails/wiki/API:-Entities,-Form-Rendering,-Interfaces-and-Actions#example-discord-bot) 
