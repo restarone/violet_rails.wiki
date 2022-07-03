@@ -24,6 +24,9 @@ a flexible strategy for performing actions like a redirect to another page when 
 Here's a HTTP API Editor recipe for an action that sends a message to Discord when a form is submitted:
 <img width="1156" alt="Screen Shot 2022-04-23 at 11 57 16 AM" src="https://user-images.githubusercontent.com/35935196/164913671-22af92cc-ff01-4873-b96a-3a473a0d9151.png">
 
+##### update: If you are running Violet Rails version 0.9.7+ you will need to rewrite your HTTP actions to not include the deprecated magic syntax. See more here: https://github.com/restarone/violet_rails/issues/836
+
+
 
 ### Connect external systems to Violet Rails
 To query Violet Rails from a different application, you have two options. There is a REST and GraphQL interface, both of which are available with or without authentication (if you don't use authentication you won't have write access). 
