@@ -119,6 +119,11 @@ Restart=always
 WantedBy=multi-user.target
 ```
 ### for sidekiq (in /etc/systemd/system/sidekiq.service)
+To view the sidekiq logs: 
+``` bash
+journalctl -u sidekiq.service -f
+```
+
 ``` bash
 [Unit]
 Description=sidekiq
