@@ -97,7 +97,7 @@ RECAPTCHA_SECRET_KEY=foo
 ```
 
 ## service files
-for the server (in /etc/systemd/system/puma.service)
+### for the server (in /etc/systemd/system/puma.service)
 ``` bash
 [Unit]
 Description=violet rails server
@@ -118,8 +118,7 @@ Restart=always
 [Install]
 WantedBy=multi-user.target
 ```
-
-for sidekiq (in /etc/systemd/system/sidekiq.service)
+### for sidekiq (in /etc/systemd/system/sidekiq.service)
 ``` bash
 [Unit]
 Description=sidekiq
