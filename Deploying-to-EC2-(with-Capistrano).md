@@ -123,7 +123,7 @@ To view the sidekiq logs:
 ``` bash
 journalctl -u sidekiq.service -f
 ```
-
+the service should look something like:
 ``` bash
 [Unit]
 Description=sidekiq
