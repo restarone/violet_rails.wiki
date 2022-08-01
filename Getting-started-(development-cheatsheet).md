@@ -33,10 +33,16 @@ this step needs to be done only once and should take anywhere between 5 - 20 min
 docker-compose run --rm solutions_app rails assets:precompile
 ```
 ## visit the app
-visit `lvh.me:5250` or `localhost:5250` to see your app!
+visit `localhost`, `lvh.me:5250` or `localhost:5250` to see your app!
 * To Login, visit `lvh.me:5250/admin` use the following credentials (created by seeds.rb)
 * user: `violet@rails.com`
 * password: `123456`
+### why are there 3 ways to access the app? 
+
+#### `localhost`: with Nginx load balancing
+#### `lvh.me:5250`: for testing subdomains, eg: `violet.lvh.me:5250`
+#### `localhost:5250 `: for accessing the puma server directly
+
 ## domain admin vs subdomain admin
 There are 2 admin tiers. Domain admins (aka global admin) can control all the subdomains in an app. Subdomain admins are confined to managing their own subdomain. 
 * to access the subdomain admin, visit `lvh.me:5250/admin` or `subdomain.lvh.me:5250/admin`
