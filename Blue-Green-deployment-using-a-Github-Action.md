@@ -100,3 +100,5 @@ Reference: https://github.com/marketplace/actions/aws-security-group-add-ip
 
 - Note: environment names must match the environments under 
   > Settings / Environment 
+
+- the current value for `CLIENT_ENVS` is: `restarone.com, a-toi.ca, sanjaysinghal.com, sipshucksip.com, nikean.org, markedrestaurant.com, staging, ordinarytrip.com`
