@@ -215,9 +215,13 @@ server {
 
 
 
-then symlink it and restart nginx
+then symlink it 
+
 ``` bash
 sudo ln -s /etc/nginx/sites-available/restarone.solutions.conf /etc/nginx/sites-enabled/restarone.solutions.conf
+```
+and restart nginx
+``` bash
 sudo service nginx configtest
 sudo service nginx reload
 ```
