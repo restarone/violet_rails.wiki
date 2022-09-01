@@ -195,7 +195,7 @@ But a good starting point would be:
 ``` bash
 server {
     listen 80;
-    server_name  observatory.restarone.ngrok.io;
+    server_name  yourwebsitename.com;
 
     location / {
         proxy_pass http://localhost:3000;
