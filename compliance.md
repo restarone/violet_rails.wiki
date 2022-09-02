@@ -1,3 +1,5 @@
+# Customize Cookie Consent
+
 We provide a pretty neat cookie consent banner out of the box. However the UI is highly customizable based on your need.
 
 1. Goto App settings on Admin panal:
