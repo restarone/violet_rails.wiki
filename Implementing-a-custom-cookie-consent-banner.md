@@ -1,4 +1,4 @@
-# Implementing a custom cookie consent banner
+# Change management procedure
 
 The cookie consent banner needs to be staged so that the client can review it first. If the client approves of it, it can be promoted to production. The change management procedure is outlined below.
 
