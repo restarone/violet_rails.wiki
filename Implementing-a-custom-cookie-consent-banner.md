@@ -18,6 +18,9 @@ Customizing the cookie consent banner:
 
 You may choose to change the `href` values of `Accept All` and `Reject All` to `#` since the original values will not work in staging. Make sure to change them back when promoting to production.
 
+### Showing the cookie consent banner properly in admin
+
+Include all custom styles within `<style>` tags or as inline styles as part of the cookie consent banner markup to ensure that the banner shows up properly in admin. Do not include custom styles in the default layout stylesheet because it does not get applied in admin.
 
 ## Production
 
