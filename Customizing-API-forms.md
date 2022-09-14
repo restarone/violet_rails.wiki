@@ -168,3 +168,78 @@ input[type="submit"]:not(:disabled) + .click-area {
   transform: scale(0);
 }
 ```
+Script for showing a text field when the user selects a predefined option in a `select` dropdown or checkbox/radio group, e.g. "Other":
+
+- query all `select` input option elements and checkbox/radio inputs whose value is equal to the provided label, for example, `<option value="Other">Other</option>`
+- attach a change event listener to the parent of each `selectInputOption`
+- attach a change event listener to each selected `checkbox/radio` input
+- add the text field if a select input's value becomes the provided label OR it includes (in case of select2, the value will be an array) that label
+- in case of a selected `checkbox/radio` input, add the text field if it is checked
+- remove the text field otherwise
+
+```js
+// adds a text input field when user selects an option, e.g. "Other" in a Select or checkbox group input
+function addTextFieldWhenOptionIsSelected(optionLabel) {
+  const elemIds = $(
+    `.checkbox-container > input[value="${optionLabel}"][type="checkbox"]`
+  ).map(function () {
+    return "#" + $(this).attr("id");
+  });
+
+  const selectInputOptions = $(`select > option[value="${optionLabel}"]`);
+
+  elemIds.each(function (_index, id) {
+    const checkboxElem = $(id);
+
+    checkboxElem.on("change", function () {
+      const parent = $(this).parent(".checkbox-container");
+
+      if ($(this).is(":checked")) {
+        addTextField(this, parent);
+      } else {
+        removeTextField(this, parent, optionLabel);
+      }
+    });
+  });
+
+  selectInputOptions.each(function (_index, option) {
+    const selectInput = $(option).parent();
+    selectInput.on("change", function () {
+      // in case of select2 input, the value will be in an array format
+      if (
+        selectInput.val() === optionLabel ||
+        selectInput.val().includes(optionLabel)
+      ) {
+        addTextField(option, selectInput.parent());
+      } else {
+        removeTextField(option, selectInput.parent(), optionLabel);
+      }
+    });
+  });
+
+  function addTextField(element, elemParent) {
+    const textField = $("<input>")
+      .attr("type", "text")
+      .attr("placeholder", "Please specify...")
+      .addClass("form-control checkbox-text-field");
+
+    $(elemParent).append(textField);
+
+    // Changing option value according to user input value
+    textField.on("keyup", function () {
+      $(element).attr("value", $(this).val().trim());
+    });
+  }
+
+  function removeTextField(elem, elemParent, optionLabel) {
+    const textField = $(elemParent).find(
+      'input.checkbox-text-field[type="text"]'
+    );
+
+    textField.remove();
+
+    // Reverting back to the original value attribute.
+    $(elem).attr("value", optionLabel);
+  }
+}
+```
