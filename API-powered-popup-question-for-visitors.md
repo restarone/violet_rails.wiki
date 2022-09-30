@@ -10,6 +10,8 @@ API namespace for a popup question form:
 
 ## Code for popup question modal
 
+This can be in a snippet and the snippet can be included in the default layout so that it gets applied to all pages.
+
 ```html
 <style>
     /* Styles for the modal */
