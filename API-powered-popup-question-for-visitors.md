@@ -1,5 +1,3 @@
-# How the popup question modal works
-
 An API namespace is required for the popup question form. The form is rendered in a Bootstrap modal. The modal is shown after a few seconds only if the following conditions are met:
 - visitor has consented to cookies (`cookies_accepted` cookie needs to be present in browser cookies)
 - `popup_question_shown` cookie is not present in browser cookies
