@@ -44,3 +44,133 @@ Select the users you want to have access to this feature and make sure Deliver A
 ### Report Frequency
 Next select how often you want to see a report by navigating to Admin -> Web Settings. This will send the report periodically to the users you have selected
 ![subdomain-config](https://user-images.githubusercontent.com/35935196/135714231-e682ee63-064b-4554-8e8d-d39f1dea8b3f.png)
+
+# Visitor analytics on Nikean website
+
+You can define and track custom events such as when someone visits a page or clicks a button with [ahoy.js](https://github.com/ankane/ahoy.js/).
+
+Call `ahoy.track` to track an event. To register a single occurrence of an event, you can save an object containing information related to analytics and visitor events to session storage.
+
+To detect when someone visits a section on a page, you can use the [Intersection Observer API](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API).
+
+## Example
+
+```html
+<main>
+  <section>
+    <h1>Tell Your Psychedelic Story</h1>
+    <button data-analytics-id="hero-section-story-button">CTA</button>
+  </section>
+  <section data-analytics-id="share-story">
+    <h2>Share Your Psychedelic Story</h2>
+    <button data-analytics-id="share-story-section-story-button">CTA</button>
+  </section>
+  <section data-analytics-id="join-story-project">
+    <h2>Join The Psychedelic Storytelling Project</h2>
+    <button data-analytics-id="join-story-project-section-story-button">CTA</button>
+  </section>
+  <section data-analytics-id="quotes">
+    <!-- content here -->
+  </section>
+</main>
+<script>
+  function initAnalytics() {
+    const analyticsBrowserStorageKey = "nikeanLandingAnalytics";
+		const sectionsViewedMap = {
+      "share-story": false,
+      "join-story-project": false,
+      quotes: false,
+      partners: false,
+    }
+    const landingAnalytics = JSON.parse(
+      sessionStorage.getItem(analyticsBrowserStorageKey)
+    );
+    if (!landingAnalytics) {
+      const value = {
+        analyticsHaveBeenAdded: false,
+        sectionsViewedMap
+      };
+      sessionStorage.setItem(analyticsBrowserStorageKey, JSON.stringify(value));
+    }
+
+    const analyticsHaveBeenAdded = landingAnalytics?.["analyticsHaveBeenAdded"];
+    if (!analyticsHaveBeenAdded) addAnalytics();
+
+    setUpObserversForTrackingSectionViews();
+
+    function setUpObserversForTrackingSectionViews() {
+      trackSectionViews(
+        document.querySelector("[data-analytics-id='share-story']")
+      );
+      trackSectionViews(
+        document.querySelector("[data-analytics-id='join-story-project']")
+      );
+      trackSectionViews(document.querySelector("[data-analytics-id='quotes']"));
+      trackSectionViews(
+        document.querySelector("[data-analytics-id='partners']")
+      );
+
+      function trackSectionViews(target) {
+        const sectionName = target.dataset.analyticsId;
+        const observerOptions = {
+          root: null,
+          threshold: 0.75,
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+          const landingAnalytics = JSON.parse(
+            sessionStorage.getItem(analyticsBrowserStorageKey)
+          );
+          const entry = entries[0];
+          const targetHasBeenViewed =
+            landingAnalytics.sectionsViewedMap[sectionName];
+          if (entry.isIntersecting && !targetHasBeenViewed) {
+            ahoy.track(`web/root/view-section-${sectionName}`, {
+              language: "JavaScript",
+            });
+            landingAnalytics.sectionsViewedMap[sectionName] = true;
+            sessionStorage.setItem(
+              analyticsBrowserStorageKey,
+              JSON.stringify(landingAnalytics)
+            );
+          }
+        }, observerOptions);
+
+        observer.observe(target);
+      }
+    }
+
+    function addAnalytics() {
+      ahoy.track("web/root/landing-page-visited", {
+        language: "JavaScript",
+      });
+      trackStoryBtnClicks();
+
+      function trackStoryBtnClicks() {
+        document.addEventListener("click", function (e) {
+          if (e.target.classList.contains("cta")) {
+            ahoy.track(`web/root/${e.target.dataset.analyticsId}-clicked`, {
+              language: "JavaScript",
+            });
+          }
+        });
+      }
+
+      const value = {
+        analyticsHaveBeenAdded: true,
+				sectionsViewedMap
+      };
+      sessionStorage.setItem(analyticsBrowserStorageKey, JSON.stringify(value));
+    }
+  }
+</script>
+```
+
+## Event naming convention
+
+- names for events on the website level should have this structure -> `web/<page-name>/<event-name>`
+  - e.g. an event for tracking landing page visits can have a name like `web/root/landing-page-visited`
+- names for events on the API level should have this structure -> `API/<API-namespace-name>/<event-name>`
+  - e.g. an event for tracking when someone views a form associated with `blog` API namespace can have a name like `API/blog/form-viewed`
+- during testing, all event names should be postfixed with `-test`
+  - e.g. `web/root/landing-page-visited-test`
