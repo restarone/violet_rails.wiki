@@ -19,6 +19,12 @@ Videos and thumbnails should be optimized before uploading them. Ideally, the fi
 - `show_in_carousels` should be kept empty if the video doesn't need to be included in a carousel
 - double check that there aren't any spelling or grammatical errors in title, description, or any tags
 
+How to upload a video to the story platform:
+https://user-images.githubusercontent.com/73725297/202356081-8dd7b000-41c7-4de2-8f25-af496f94d9cf.mp4
+
+How to run a unique string aggregator plugin:
+https://user-images.githubusercontent.com/73725297/202358291-cf13edf5-47bc-4e1d-b9ee-f277fdd8bc3f.mp4
+
 ## Non-primitive properties
 
 - video: full video
@@ -82,10 +88,6 @@ psychedelic_tags: ["mdma", "5-meo-dmt"]
 - note how "Other" reason tag is entered as `other reason` and "Other" identity tag as `other identity`
 
 ![categorizing_tags](https://user-images.githubusercontent.com/73725297/198715306-1d5f7a44-7f6f-47e9-85e9-0693b5c8077b.PNG)
-
-Video on how to upload a video to the story platform:
-https://user-images.githubusercontent.com/73725297/202356081-8dd7b000-41c7-4de2-8f25-af496f94d9cf.mp4
-
 
 # Only published videos are rendered
 
