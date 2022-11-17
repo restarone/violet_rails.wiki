@@ -83,6 +83,10 @@ psychedelic_tags: ["mdma", "5-meo-dmt"]
 
 ![categorizing_tags](https://user-images.githubusercontent.com/73725297/198715306-1d5f7a44-7f6f-47e9-85e9-0693b5c8077b.PNG)
 
+Video on how to upload a video to the story platform:
+https://user-images.githubusercontent.com/73725297/202356081-8dd7b000-41c7-4de2-8f25-af496f94d9cf.mp4
+
+
 # Only published videos are rendered
 
 When using the API HTML renderer, make sure the scope is set to published videos only.
