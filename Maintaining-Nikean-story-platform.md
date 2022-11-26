@@ -1,3 +1,13 @@
+# Video walkthroughs
+
+- [uploading a video to the story platform](https://user-images.githubusercontent.com/73725297/202356081-8dd7b000-41c7-4de2-8f25-af496f94d9cf.mp4)
+
+- [running a unique string aggregator plugin](https://user-images.githubusercontent.com/73725297/202358291-cf13edf5-47bc-4e1d-b9ee-f277fdd8bc3f.mp4)
+
+- [making changes to an existing video](https://user-images.githubusercontent.com/73725297/204098553-a926c6db-654c-4570-a8a2-ff00deea2b62.mp4)
+
+- [changing carousel content on the Home page](https://user-images.githubusercontent.com/73725297/204098594-32e8fee4-41af-4e74-8376-d99a5c0b86cf.mp4)
+
 # Optimizing videos and thumbnails
 
 Videos and thumbnails should be optimized before uploading them. Ideally, the file size should not exceed 270 MB.
@@ -18,12 +28,6 @@ Videos and thumbnails should be optimized before uploading them. Ideally, the fi
 - once videos have been uploaded, go to `External API Connections` of `story_videos` and run all the unique string aggregator plugins
 - `show_in_carousels` should be kept empty if the video doesn't need to be included in a carousel
 - double check that there aren't any spelling or grammatical errors in title, description, or any tags
-
-How to upload a video to the story platform:
-https://user-images.githubusercontent.com/73725297/202356081-8dd7b000-41c7-4de2-8f25-af496f94d9cf.mp4
-
-How to run a unique string aggregator plugin:
-https://user-images.githubusercontent.com/73725297/202358291-cf13edf5-47bc-4e1d-b9ee-f277fdd8bc3f.mp4
 
 ## Non-primitive properties
 
