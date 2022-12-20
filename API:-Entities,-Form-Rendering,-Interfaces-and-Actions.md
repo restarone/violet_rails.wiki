@@ -15,7 +15,7 @@ Define your form primitives in JSON with support for: file uploads, rich text, v
 Once you define your form (backed by a model), you will see it rendered in real time
 <img width="1130" alt="Screen Shot 2022-04-23 at 11 43 56 AM" src="https://user-images.githubusercontent.com/35935196/164913358-6398b9d3-e9f5-45dd-a730-2ae54e0afbf7.png">
 
-Form rendering can be performed by copying and pasting the CMS snippet function in your HTML:
+Form rendering can be performed by copying and pasting the CMS helper function in your HTML:
 
 <img width="1728" alt="Screen Shot 2022-12-20 at 6 30 55 AM" src="https://user-images.githubusercontent.com/35935196/208657156-46d365fb-2cd4-4d6d-8c90-75309fd1d238.png">
 
