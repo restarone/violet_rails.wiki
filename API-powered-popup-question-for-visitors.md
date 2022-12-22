@@ -47,7 +47,7 @@ This can be in a snippet and the snippet can be included in the default layout s
     }
 
    async function cookieConsentExists() {
-     const result = await fetch('<domain>/cookies/fetch');
+     const result = await fetch(`https://${document.location.host}/cookies/fetch`);
      const data = await result.json();
      return data.hasOwnProperty('cookies_accepted');
    }
