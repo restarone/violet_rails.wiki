@@ -35,27 +35,28 @@ This can be in a snippet and the snippet can be included in the default layout s
         </div>
 </div>
 <script>
-    function init() {
+    async function init() {
         // check if cookies_accepted is present in browser cookies
         // check if popup_question_shown is present in browser cookies
-        if (!cookieExists("cookies_accepted")) return;
+        const cookies_accepted = await cookieConsentExists();
+        if (!cookies_accepted) return;
         const popupQuestionShownCookieExists = cookieExists("popup_question_shown");
         if (popupQuestionShownCookieExists) return;
         
         setTimeout(initPopupQuestionModal, 3000);
     }
-    
-    function getCookieValue(name) {
-        // document.cookie will return a string like this - "cookie1=value; cookie2= value"
-        const value = document.cookie.split("; ").find(row => row.startsWith(`${name}=`)).split("=")[1];
-        return value;
-    }
+
+   async function cookieConsentExists() {
+     const result = await fetch('<domain>/cookies/fetch');
+     const data = await result.json();
+     return data.hasOwnProperty('cookies_accepted');
+   }
     
     function cookieExists(name) {
         return document.cookie.split("; ").some(row => row.startsWith(`${name}=`));
     }
     
-    function initPopupQuestionModal() {
+    async function initPopupQuestionModal() {
         const popupQuestionModal = document.getElementById("visitorPopupQuestionFormModal");
         // don't show the modal if it's already being shown
         if (!popupQuestionModal.classList.contains("show")) {
@@ -69,7 +70,7 @@ This can be in a snippet and the snippet can be included in the default layout s
           rearrangeFormInputElements(form, formControlsOrder);
           $("#visitorPopupQuestionFormModal").modal({show: true});
         } 
-        const cookies_accepted = JSON.parse(getCookieValue("cookies_accepted"));
+        const cookies_accepted = await cookieConsentExists();
         
         if (cookies_accepted) {
           document.cookie = "popup_question_shown=true; SameSite=Lax; expires=Tue, 19 Jan 2038 04:14:07 GMT";
@@ -81,5 +82,6 @@ This can be in a snippet and the snippet can be included in the default layout s
 
 - [Rearranging form inputs](https://github.com/restarone/violet_rails/wiki/Customizing-API-forms#using-javascript-for-even-more-customization)
 - [Cookie consent for compliance](https://github.com/restarone/violet_rails/releases/tag/0.9.41)
+- [How to get cookie consent status](https://github.com/restarone/violet_rails/releases/tag/0.9.66)
 
  
