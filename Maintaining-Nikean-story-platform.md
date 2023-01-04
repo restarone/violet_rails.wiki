@@ -28,7 +28,7 @@ Videos and thumbnails should be optimized before uploading them. Ideally, the fi
 - once videos have been uploaded, go to `External API Connections` of `story_videos` and run all the unique string aggregator plugins
 - `show_in_carousels` should be kept empty if the video doesn't need to be included in a carousel
 - double check that there aren't any spelling or grammatical errors in title, description, or any tags
-- for thumbnails, it is recommended to take full-screen screenshots. Thumbnails for story shorts should be taken from the vertical short-form videos. 
+- for thumbnails, it is recommended to take full-screen screenshots. This will ensure that the long-video thumbnails have an aspect ratio of 16:9.  Thumbnails for story shorts should be taken from the vertical short-form videos. 
 
 ## Non-primitive properties
 
