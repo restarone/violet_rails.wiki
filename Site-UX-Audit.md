@@ -8,6 +8,10 @@ The purpose of a Website User Experience Audit (Site UX Audit) is to ensure visi
 
 All public and privileged-access paths and pages in your Violet Rails.
 
+# Reporting
+
+Please capture evidence (screenshot or screen-recording) of failures based on the checklist below
+
 # Checklist
 
 ## Visitor flow
