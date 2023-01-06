@@ -18,6 +18,9 @@ Visit the root URL of your Violet Rails Application. Example: https://restarone.
 
 ### 1. If a cookie consent banner is presented
 
+<img width="574" alt="Screen Shot 2023-01-06 at 1 29 03 PM" src="https://user-images.githubusercontent.com/35935196/211075654-f346ebc1-3e14-40fc-b45a-0086111588e5.png">
+
+
 1. Cookie consent banner must have clickable buttons for Accepting or Denying cookies
 
 2. Clicking on Accepting or Denying cookies does not cause a page reload
@@ -31,6 +34,8 @@ Visit the root URL of your Violet Rails Application. Example: https://restarone.
 <img width="575" alt="Screen Shot 2023-01-06 at 1 18 58 PM" src="https://user-images.githubusercontent.com/35935196/211074004-57933993-a392-429b-911d-e120c5b2f81e.png">
 
 3. If present, Footer should contain Privacy and Service policies
+
+<img width="576" alt="Screen Shot 2023-01-06 at 1 29 25 PM" src="https://user-images.githubusercontent.com/35935196/211075687-7d19c418-1e2e-4579-86aa-5de47fcbbf43.png">
 
 ### 3. Page UX
 
