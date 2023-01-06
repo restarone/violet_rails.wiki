@@ -54,3 +54,5 @@ Open the developer tools, this section will require its use
 4. On mobile screens there is no unexpected horizontal scrolling (indicating content overflowing sideways on the viewport)
 
 5. There are no Javascript errors in the console (if there are, note them)
+
+6. Web forms can be completed and submitted as expected
