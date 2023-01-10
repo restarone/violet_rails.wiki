@@ -21,8 +21,10 @@ Videos and thumbnails should be optimized before uploading them. Ideally, the fi
 
 # Recommended thumbnail dimensions
 
-Thumbnails for long-form videos - 1920 x 1080 pixels
-Thumbnails for short clips - 607 x 1079 pixels
+| Thumbnail type | Size |
+| ---------------| ------------- |
+| long video | 1920 x 1080 pixels|
+| short clip | 607 x 1079 pixels|
 
 - it is recommended to take full-screen screenshots; this will ensure that the long-video thumbnails have an aspect ratio of 16:9
 - for very wide screens, full-screen captures will have a large aspect ratio; in that case, the image needs to be resized to 1920 x 1080 pixels (16:9 aspect ratio)
