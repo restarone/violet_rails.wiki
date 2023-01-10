@@ -10,7 +10,7 @@ All public and privileged-access paths and pages in your Violet Rails.
 
 # Reporting
 
-Please capture evidence (screenshot or screen-recording) of failures based on the checklist below
+Please use your Restarone Solutions email for submitting forms and capture evidence (screenshot or screen-recording) of failures based on the checklist below
 
 # Checklist
 
