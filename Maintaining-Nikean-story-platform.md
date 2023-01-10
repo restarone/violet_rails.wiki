@@ -19,6 +19,15 @@ Videos and thumbnails should be optimized before uploading them. Ideally, the fi
     - to make sure that the output file size is below 270 MB, you can select a specific file size as a percentage of the original
 - to optimize thumbnails, you can use an online image compression tool like [Compressor](https://compressor.io/)
 
+# Recommended thumbnail dimensions
+
+Thumbnails for long-form videos - 1920 x 1080 pixels
+Thumbnails for short clips - 607 x 1079 pixels
+
+- it is recommended to take full-screen screenshots; this will ensure that the long-video thumbnails have an aspect ratio of 16:9
+- for very wide screens, full-screen captures will have a large aspect ratio; in that case, the image needs to be resized to 1920 x 1080 pixels (16:9 aspect ratio)
+- thumbnails for story shorts should be taken from the vertical short-form videos
+
 # Uploading videos to the platform
 
 - video API resources should be created under `story_videos` API namespace
@@ -27,8 +36,7 @@ Videos and thumbnails should be optimized before uploading them. Ideally, the fi
 - `location` property can be kept empty for now
 - once videos have been uploaded, go to `External API Connections` of `story_videos` and run all the unique string aggregator plugins
 - `show_in_carousels` should be kept empty if the video doesn't need to be included in a carousel
-- double check that there aren't any spelling or grammatical errors in title, description, or any tags
-- for thumbnails, it is recommended to take full-screen screenshots. This will ensure that the long-video thumbnails have an aspect ratio of 16:9.  Thumbnails for story shorts should be taken from the vertical short-form videos. 
+- double check that there aren't any spelling or grammatical errors in title, description, or any tags 
 
 ## Non-primitive properties
 
