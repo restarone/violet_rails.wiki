@@ -122,4 +122,8 @@ lets break down the above render function:
 
 * `scope: { properties: { published: 'true', show_in_carousels: { value: ['shorts'], option: 'PARTIAL' } } }`: show published API Resources only, partial match on `shorts` on the attribute `show_in_carousels`
 
+* `order: { created_at: 'DESC'` : order by created at descending
+
+* `limit: 10`: only show 10
+
 
