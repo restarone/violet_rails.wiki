@@ -64,3 +64,62 @@ using a simple Ruby class defined in an External API Connection you can connect 
 5. `External API Connection`: a provider agnostic strategy for connecting with external systems. Includes web request retries with exponential backoff. Define your interface and connection rules in a plain Ruby class (PORO). See [example in test](https://github.com/restarone/violet_rails/blob/master/test/fixtures/external_api_clients.yml#L27-L55) for the requirements for a valid `External API Connection Model definition`
 <img width="1158" alt="Screen Shot 2022-04-23 at 11 49 06 AM" src="https://user-images.githubusercontent.com/35935196/164913332-de84b03e-dbd1-418f-a1a6-33f8ee653714.png">
 
+## Rendering
+There API system features a powerful renderer that debuted with the launch of Nikean's Psychedelic Storytelling platform: https://nikean.org
+
+<img width="1728" alt="Screen Shot 2023-01-11 at 1 15 13 PM" src="https://user-images.githubusercontent.com/35935196/211885680-c7a6dc8e-9b5d-4246-a916-7617f76a3fb0.png">
+
+
+ * Initial Release: https://github.com/restarone/violet_rails/releases/tag/0.9.43
+ * Filtering and limit added: https://github.com/restarone/violet_rails/releases/tag/0.9.44
+ * Associate multiple snippets: https://github.com/restarone/violet_rails/releases/tag/0.9.65
+ * Serve long lived file links: https://github.com/restarone/violet_rails/releases/tag/0.9.73
+
+### Overview
+
+![Blank diagram-2](https://user-images.githubusercontent.com/35935196/211888505-6f0d2cf1-dbd9-4259-a3ba-fd3c682af679.png)
+
+The HTML Renderer is connected with the API Namespace and lets you render API Resources
+
+#### View the render function used for scoping the data and rendering it
+Create an API Namespace, or view an existing one and click on Rendering:
+
+<img width="1728" alt="Screen Shot 2023-01-11 at 1 16 53 PM" src="https://user-images.githubusercontent.com/35935196/211889448-8d5cd10f-b636-4d99-979e-d73128ba6741.png">
+
+Lets dissect the snippets above: 
+
+* `{{ cms:helper api_namespace_resource_index 'story_videos', scope: { properties:  { property: value } } }}` : `api_namespace_resource_index` indicates that you will be rendering a list of API Resources. `story_videos` refers to the slug of the API Namespace you'd like to render. The `scope` object defines the scope for the API Resources that will be rendered (eg: only show `published: true` API Resources)
+* `{{ cms:helper api_namespace_resource 'story_videos', scope: { properties:  { property: value } } }}` : `api_namespace_resource` indicates that you will be rendering a single API Resource (typically a #show page). The `scope` object defines the scope for the API Resources that will be rendered (eg: only show `published: true` API Resources)
+
+#### Know which Snippet would be used for rendering data
+
+Given an API Namespace named `story_videos`:
+
+<img width="1158" alt="Screen Shot 2023-01-11 at 1 39 57 PM" src="https://user-images.githubusercontent.com/35935196/211890874-f4c98008-ca90-42d3-bbcb-7e2f4ef2d944.png">
+
+we expect the system to automatically map the Snippets used for the #index and #show views to `story_videos` and `story_videos-show` respectively: 
+
+<img width="1157" alt="Screen Shot 2023-01-11 at 1 42 03 PM" src="https://user-images.githubusercontent.com/35935196/211891117-a1d94558-a5f9-4f2d-881d-7621347f1265.png">
+
+The #show snippet (story_videos-show) exposes `@api_resource` object so you could write ERB markup to render it however you see fit: 
+
+
+<img width="1158" alt="Screen Shot 2023-01-11 at 1 44 52 PM" src="https://user-images.githubusercontent.com/35935196/211891934-f550f2dd-8f56-44f2-b167-886100a215d2.png">
+
+The #index snippet (story_videos) exposes `@api_resources` array so you could write ERB markup to render a list of API Resources however you see fit: 
+
+
+<img width="1158" alt="Screen Shot 2023-01-11 at 1 43 01 PM" src="https://user-images.githubusercontent.com/35935196/211892126-cc2c8491-439e-4276-982d-6f7927b5198a.png">
+
+#### Bring it all together
+
+<img width="899" alt="Screen Shot 2023-01-11 at 1 48 15 PM" src="https://user-images.githubusercontent.com/35935196/211892390-9c40920c-22d4-4d27-8485-d42e404ae5e5.png">
+
+``` ruby
+{{ cms:helper render_api_namespace_resource_index 'story_videos', scope: { properties: { published: 'true', show_in_carousels: { value: ['shorts'], option: 'PARTIAL' } } }, order: { created_at: 'DESC' }, limit: 10 }}
+```
+lets break down the above render function: 
+
+* `scope: { properties: { published: 'true', show_in_carousels: { value: ['shorts'], option: 'PARTIAL' } } }`: show published API Resources only, partial match on `shorts` on the attribute `show_in_carousels`
+
+
