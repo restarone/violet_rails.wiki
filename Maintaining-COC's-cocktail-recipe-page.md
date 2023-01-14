@@ -1,4 +1,4 @@
-Here's a simple guide to change/add/delete cocktails data for COC.
+Here's a simple guide to change/add/delete cocktails data for [COC](http://sipshucksip.com).
 
 Steps:
 
