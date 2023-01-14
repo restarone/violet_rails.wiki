@@ -19,6 +19,8 @@ Steps:
 
 6. You can delete a cocktail by clicking on `destroy`.
 
+7. To hide a cocktail recipe but keep its data, uncheck published box. 
+
 ### Detailed screenshot
 
 <img width="1385" alt="Screenshot 2023-01-14 at 17 38 35" src="https://user-images.githubusercontent.com/39255317/212470872-2b470524-fe18-4d23-a4ec-1c2f726b1ec6.png">
