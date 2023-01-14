@@ -34,7 +34,7 @@ and uncheck published check box:
 
 <img width="1728" alt="Screen Shot 2023-01-14 at 2 18 32 PM" src="https://user-images.githubusercontent.com/35935196/212492397-ea83921a-0152-4602-bd99-3516fb02483a.png">
 
-### Detailed screenshot
+### Legend
 
 
 
@@ -42,11 +42,7 @@ and uncheck published check box:
 
 ### Demo video 
 
-https://user-images.githubusercontent.com/39255317/212470887-de40127d-ce61-4d2b-adfb-ec88ba8c6d94.mov
 
 
-
-
-
-
+[![Watch the video](https://user-images.githubusercontent.com/35935196/212492369-04fcb404-6e26-4720-8d0c-af5d963377a9.png)](https://user-images.githubusercontent.com/39255317/212470887-de40127d-ce61-4d2b-adfb-ec88ba8c6d94.mov)
 
