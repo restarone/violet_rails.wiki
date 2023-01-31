@@ -2,6 +2,14 @@
 
 The cookie consent banner needs to be staged so that the client can review it first. If the client approves of it, it can be promoted to production. The change management procedure is outlined below.
 
+The cookie consent buttons control accepting and rejecting cookies
+
+``` html
+<button class="cookie-consent-button" data-value="true">Accept All</button>
+<button class="cookie-consent-button" data-value="false">Reject All</button>
+```
+
+
 ## Staging
 
 Create a snippet `cookie-consent-staging` and include the default cookie consent markup in it. You can find the default markup here: https://github.com/restarone/violet_rails/blob/master/db/migrate/20220824121504_add_cookies_consent_ui_to_subdomain.rb. Note that you have to remove all the backslashes `\` from the markup.
