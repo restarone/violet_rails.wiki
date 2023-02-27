@@ -9,8 +9,9 @@ DATABASE_USERNAME=postgres
 DATABASE_PASSWORD=password
 DATABASE_NAME=r_solutions_development
 DATABASE_PORT=5432
-APP_HOST=lvh.me:5250
+APP_HOST=localhost
 REDIS_URL=redis://solutions_redis:6379/12
+RACK_TIMEOUT_SERVICE_TIMEOUT=200
 ```
 A note on ENV files/variables, they are always changing, please refer to the latest [Github CI configuration file](https://github.com/restarone/violet_rails/blob/master/ci_env.cfg) or the local [`.env.test`](https://github.com/restarone/violet_rails/blob/master/.env.test) file if you want to see the latest variables the app is using.
 
