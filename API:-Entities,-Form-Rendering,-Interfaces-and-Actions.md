@@ -10,7 +10,7 @@ Used for implementing flexible schemas for CRUD (create, read, update, delete) o
 <img width="1158" alt="Screen Shot 2022-04-23 at 11 26 28 AM" src="https://user-images.githubusercontent.com/35935196/164913482-c5e36035-1bc3-4bb5-9330-9cb70ee0665c.png">
 
 ### Render Forms with client-side validations
-Define your form primitives in JSON with support for: file uploads, rich text, validations and and recapcha
+Define your form primitives in JSON with support for: file uploads, rich text, validations and recaptcha
 <img width="1158" alt="Screen Shot 2022-04-23 at 11 26 28 AM" src="https://user-images.githubusercontent.com/35935196/164943599-38c68996-f64f-498e-95dd-4df328355d77.png">
 Once you define your form (backed by a model), you will see it rendered in real time
 <img width="1130" alt="Screen Shot 2022-04-23 at 11 43 56 AM" src="https://user-images.githubusercontent.com/35935196/164913358-6398b9d3-e9f5-45dd-a730-2ae54e0afbf7.png">
@@ -63,6 +63,16 @@ using a simple Ruby class defined in an External API Connection you can connect 
 
 5. `External API Connection`: a provider agnostic strategy for connecting with external systems. Includes web request retries with exponential backoff. Define your interface and connection rules in a plain Ruby class (PORO). See [example in test](https://github.com/restarone/violet_rails/blob/master/test/fixtures/external_api_clients.yml#L27-L55) for the requirements for a valid `External API Connection Model definition`
 <img width="1158" alt="Screen Shot 2022-04-23 at 11 49 06 AM" src="https://user-images.githubusercontent.com/35935196/164913332-de84b03e-dbd1-418f-a1a6-33f8ee653714.png">
+
+## API resources list view
+
+API resources of an API namespace are presented in a tabular format. Some columns are dynamically generated based on the properties of the API namespace.  
+
+For `movies` API namespace below, `Tags` and `Title` are dynamically-generated columns:
+
+![namespace-properties](https://user-images.githubusercontent.com/73725297/222608607-c5035649-bd0e-4b62-b17c-39ff83279735.PNG)
+
+![property-columns](https://user-images.githubusercontent.com/73725297/222608639-59e204b1-211b-4dbc-bcfd-a404d10c3a9b.PNG)
 
 ## Rendering
 There API system features a powerful renderer that debuted with the launch of Nikean's Psychedelic Storytelling platform: https://nikean.org
