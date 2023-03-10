@@ -233,3 +233,37 @@ In the CMS, each page can be part of 3 releases. The current release (named afte
 ### Example
 Here we see for the page `/` (that is named root) the current release is named root and is mapped to `/`. A new page `root-staging` has been created that maps to `/root-staging`. Right before cutting over, we will copy the contents of the root page (in raw HTML format, not with WSIWYG encoding) and create a new page named 'root-pre-etc' that will map to `/root-pre-etc`.
 <img width="1728" alt="Screen Shot 2022-04-15 at 7 39 31 PM" src="https://user-images.githubusercontent.com/35935196/163687426-79c3f37d-bb0f-4368-8725-03311ac55ca9.png">
+
+# Incident response
+If you find a Violet Rails system unresponsive. Please follow these steps to debug and remediate. 
+
+## Customer First!
+Do not try to debug on a dead/dying system. Respond to the issue by launch a fresh instance to restore service, instead of trying to debug and fix in real time. 
+
+## Check if NGINX is working
+Check the NGINX access log, make sure the requests are hitting the reverse proxy
+``` bash
+tail -f /var/log/nginx/access.log
+```
+If the access log looks good, check the error log
+``` bash
+tail -f /var/log/nginx/error.log
+```
+
+## Check if Puma is working
+``` bash
+sudo systemctl status puma.service
+```
+
+## Check if Sidekiq is working
+``` bash
+sudo systemctl status sidekiq.service
+```
+
+## Restart services if they are in a bad state
+
+``` bash
+sudo systemctl restart puma.service
+sudo systemctl restart sidekiq.service
+sudo systemctl restart nginx
+```
