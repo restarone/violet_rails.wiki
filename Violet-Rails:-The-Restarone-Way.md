@@ -237,6 +237,9 @@ Here we see for the page `/` (that is named root) the current release is named r
 # Incident response
 If you find a Violet Rails system unresponsive. Please follow these steps to debug and remediate. 
 
+## Make sure Violet Images are being backed up
+For customers running on AWS, we use Lifecycle manager to grab snapshots of EC2 instances to create AMI's. These AMI's can be used to launch fresh instances of an app
+
 ## Customer First!
 Do not try to debug on a dead/dying system. Respond to the issue by launch a fresh instance to restore service, instead of trying to debug and fix in real time. 
 
