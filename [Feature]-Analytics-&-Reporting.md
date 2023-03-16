@@ -1,16 +1,50 @@
 # Opting into Analytics
 Analytics & tracking are opt-in features due to privacy concerns. We as a vendor do not enable this feature out of the box. 
-## Select a data retention policy
-Before opting into analytics its advisable to choose a data retention policy (for GDPR compliance for example) by navigating to Violet Rails Admin - Web Settings and selecting how often you want the system to purge analytics related data: 
-![Screenshot from 2022-06-01 17-15-54](https://user-images.githubusercontent.com/35935196/171503193-008a84e3-c777-41ce-8486-09b30779c65f.png)
+
 ## Enable tracking
 To enable tracking, visit Violet Rails Admin - Web Settings and mark the tracking checkbox: 
 ![Screenshot from 2022-06-01 17-18-23](https://user-images.githubusercontent.com/35935196/171503544-8699785e-131d-4fae-9b99-df82a402de77.png)
 
+## Select a data retention policy
+Before opting into analytics its advisable to choose a data retention policy (for GDPR compliance for example) by navigating to Violet Rails Admin - Web Settings and selecting how often you want the system to purge analytics related data: 
+![Screenshot from 2022-06-01 17-15-54](https://user-images.githubusercontent.com/35935196/171503193-008a84e3-c777-41ce-8486-09b30779c65f.png)
 
 
 # Analytics
-Violet Rails bundles the definitive & battle-tested :tm:  first-party analytics gem for Rails: https://github.com/ankane/ahoy
+Violet Rails bundles the definitive & battle-tested :tm:  first-party tracking gem for Rails: https://github.com/ankane/ahoy and integrates its tracking capabilities with your business application seamlessly. In addition to tracking, Violet also provides various dynamically generated dashboards for gleaning insights into your website analytics and business logic. 
+
+## trackable events
+
+1. Section Views - when visitors read parts of the page
+2. Video watch time - find out how long someone watched a video before they bounced
+3. Clicks - find out which parts of your website and app attract attention
+4. Form submissions - find out how often people submit information and payments
+5. Any other event - see developer docs for custom events
+
+
+## Visual analytics 
+
+### First time and recurring visit tracking and visualization 
+* see visit tracking segmented by time period and page
+* see trends compared to the previous period  
+* see complete event list per visit and visitor
+<img width="1728" alt="Screen Shot 2023-03-16 at 12 28 56 PM" src="https://user-images.githubusercontent.com/35935196/225690132-e855c63f-3db5-4451-8c52-4271fdee09a6.png">
+
+### Video watch time
+* track video watch time reliably, even when the visitor quits the browser 
+* see analytics on a per video basis
+* see demographics on a per video basis
+<img width="1728" alt="Screen Shot 2023-03-16 at 12 29 08 PM" src="https://user-images.githubusercontent.com/35935196/225690408-0a14e4a5-4cbf-44fc-b7dc-149ad754205f.png">
+
+### Section Views and Form Submissions 
+* track which sections are being viewed and how often
+* track form submissions over periods of time
+
+<img width="1728" alt="Screen Shot 2023-03-16 at 12 30 01 PM" src="https://user-images.githubusercontent.com/35935196/225692022-193980e2-740c-43c5-bc17-f4bde612bbf4.png">
+
+
+
+## Numerical analytics
 
 It is able to visualize and query analytics data: 
 
