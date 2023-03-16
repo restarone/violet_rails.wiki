@@ -50,6 +50,7 @@ It is able to visualize and query analytics data:
 
 ![Screenshot from 2022-05-28 10-06-23](https://user-images.githubusercontent.com/35935196/170828949-8aaa020e-28fa-49df-9255-f434136c8ef4.png)
 
+## Custom Analytics
 and show analytics events grouped by name: 
 ![Screenshot from 2022-05-28 10-06-40](https://user-images.githubusercontent.com/35935196/170828964-8506ccd7-2614-4b12-9d7c-78eb07c25e60.png)
 
