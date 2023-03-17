@@ -1,20 +1,4 @@
 # Running the app
-## Set ENV variables
-
-Create a file to set the variables at the application root called `.env.development`. Since we are using docker in development, the following variable set will work right out of the box. Copy paste it into your `.env.development` file.
-``` bash
-RAILS_ENV=development
-DATABASE_HOST=solutions_db
-DATABASE_USERNAME=postgres
-DATABASE_PASSWORD=password
-DATABASE_NAME=r_solutions_development
-DATABASE_PORT=5432
-APP_HOST=localhost
-REDIS_URL=redis://solutions_redis:6379/12
-RACK_TIMEOUT_SERVICE_TIMEOUT=200
-```
-A note on ENV files/variables, they are always changing, please refer to the latest [Github CI configuration file](https://github.com/restarone/violet_rails/blob/master/ci_env.cfg) or the local [`.env.test`](https://github.com/restarone/violet_rails/blob/master/.env.test) file if you want to see the latest variables the app is using.
-
 ## build the project
 ```  bash
 docker-compose build
@@ -62,6 +46,25 @@ docker-compose run --rm solutions_test rails test
 # to run a single test 
 docker-compose run --rm solutions_test rails test path/to/test
 ```
+
+## Setting/overriding ENV variables in development
+
+Create a file to set the variables at the application root called `.env.development`. Since we are using docker in development, the following variable set will work right out of the box. Copy paste it into your `.env.development` file.
+``` bash
+RAILS_ENV=development
+DATABASE_HOST=solutions_db
+DATABASE_USERNAME=postgres
+DATABASE_PASSWORD=password
+DATABASE_NAME=r_solutions_development
+DATABASE_PORT=5432
+APP_HOST=localhost
+REDIS_URL=redis://solutions_redis:6379/12
+RACK_TIMEOUT_SERVICE_TIMEOUT=200
+```
+A note on ENV files/variables, they are always changing, please refer to the latest [Github CI configuration file](https://github.com/restarone/violet_rails/blob/master/ci_env.cfg) or the local [`.env.test`](https://github.com/restarone/violet_rails/blob/master/.env.test) file if you want to see the latest variables the app is using.
+
+
+
 ## debugging with byebug/pry
 Make sure you have `docker-compose up` running the app in a separate terminal window and run
 ``` bash
