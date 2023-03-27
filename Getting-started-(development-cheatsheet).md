@@ -71,6 +71,15 @@ Make sure you have `docker-compose up` running the app in a separate terminal wi
 docker attach solutions_app
 ```
 Now you will see your rails log and it will let you use byebug/pry when you hit your breakpoints
+
+### sidekiq logs
+
+to attach to sidekiq to read logs or hit a breakpoint:
+
+``` bash
+docker attach solutions_sidekiq
+```
+
 ## catching emails
 To view the emails sent by the app in development mode, we use mailcatcher. Visit the following URL to see what emails have been sent from the app: 
 ```
