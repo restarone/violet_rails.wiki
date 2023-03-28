@@ -104,7 +104,7 @@ Since Violet is multi-tenant, tasks need to run on each schema. Do accomplish th
     end
   end
 ```
-
+example: https://github.com/restarone/violet_rails/blob/master/lib/tasks/maintenance.rake
 
 ## catching emails
 To view the emails sent by the app in development mode, we use mailcatcher. Visit the following URL to see what emails have been sent from the app: 
