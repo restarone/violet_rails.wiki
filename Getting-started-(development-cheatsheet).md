@@ -97,9 +97,10 @@ Since Violet is multi-tenant, tasks need to run on each schema. Do accomplish th
 
   task :my_task => [:environment] do 
     subdomains = Subdomain.all_with_public_schema
-    Apartment::Tenant.switch subdomain.name do
+    subdomains.each do |subdomain|
+      Apartment::Tenant.switch subdomain.name do
           # ... your code here
-        end
+      end
     end
   end
 ```
