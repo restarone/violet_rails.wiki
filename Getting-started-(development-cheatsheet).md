@@ -87,6 +87,24 @@ to attach to sidekiq to read logs or hit a breakpoint:
 docker attach solutions_sidekiq
 ```
 
+## rake tasks
+
+Since Violet is multi-tenant, tasks need to run on each schema. Do accomplish this, you will need to iterate over each subdomain and open an execution context inside each of them: 
+
+``` ruby
+
+  desc "example task"
+
+  task :my_task => [:environment] do 
+    subdomains = Subdomain.all_with_public_schema
+    Apartment::Tenant.switch subdomain.name do
+          # ... your code here
+        end
+    end
+  end
+```
+
+
 ## catching emails
 To view the emails sent by the app in development mode, we use mailcatcher. Visit the following URL to see what emails have been sent from the app: 
 ```
