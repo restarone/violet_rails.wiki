@@ -38,12 +38,19 @@ running a console
 ``` bash
 docker-compose run --rm solutions_app rails c
 ```
-running the test suite
+### Test commands
+running the full test suite on a pristine database
+``` bash
+./clean_run_tests.sh
+```
+running the rails test suite
 ``` bash
 docker-compose run --rm solutions_test rails test
 # or
 ./run_tests.sh
-# to run a single test 
+```
+run a single test
+``` bash
 docker-compose run --rm solutions_test rails test path/to/test
 ```
 
