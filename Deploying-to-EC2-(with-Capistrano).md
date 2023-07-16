@@ -246,6 +246,14 @@ if you dont want wildcard domain support with lets encrpy (ie your app is only h
 sudo certbot --nginx -d your-domain.com
 sudo certbot renew
 ```
+## setting up multiple wildcard domains with certbot SSL
+
+pass every domain under the `-d` flag like so:
+
+``` bash
+sudo certbot certonly --manual --preferred-challenges=dns --email contact@restarone.com --server https://acme-v02.api.letsencrypt.org/directory  --agree-tos --manual-public-ip-logging-ok -d "*.everybodyisdoingdrugs.com" -d "everybodyisdoingdrugs.com" -d "*.everyoneisdoingdrugs.com" -d "everyoneisdoingdrugs.com"
+```
+
 
 ## AWS setup
 for storage, follow the guide here: https://github.com/restarone/violet_rails/wiki/Production-AWS-setup
