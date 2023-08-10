@@ -18,7 +18,7 @@ this step needs to be done only once and should take anywhere between 5 - 20 min
 docker-compose run --rm solutions_app rails assets:precompile
 ```
 ## visit the app
-visit `localhost`, `lvh.me:5250` or `localhost:5250` to see your app!
+visit `localhost:80`, `lvh.me:5250` or `localhost:5250` to see your app!
 * To Login, visit `lvh.me:5250/admin` use the following credentials (created by seeds.rb)
 * user: `violet@rails.com`
 * password: `123456`
