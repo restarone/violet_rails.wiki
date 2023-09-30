@@ -21,6 +21,14 @@ Violet Rails bundles the definitive & battle-tested :tm:  first-party tracking g
 4. Form submissions - find out how often people submit information and payments
 5. Any other event - see developer docs for custom events
 
+## Tracking Clicks
+
+To track clicks/touches on any DOM element. Append the following data attributes
+
+* `data-violet-track-click="true"` -> this tells Violet to track clicks 
+* `data-violet-event-name="your-dasherized-unique-identifier-here"` -> this tells Violet which event to track clicks under
+* data-violet-event-label="your human friendly label here" -> this sets the label of the event
+
 
 ## Visual analytics 
 
