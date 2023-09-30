@@ -27,7 +27,7 @@ To track clicks/touches on any DOM element. Append the following data attributes
 
 * `data-violet-track-click="true"` -> this tells Violet to track clicks 
 * `data-violet-event-name="your-dasherized-unique-identifier-here"` -> this tells Violet which event to track clicks under
-* data-violet-event-label="your human friendly label here" -> this sets the label of the event
+* `data-violet-event-label="your human friendly label here"` -> this sets the label of the event
 
 
 ## Visual analytics 
