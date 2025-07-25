@@ -29,6 +29,14 @@ To track clicks/touches on any DOM element. Append the following data attributes
 * `data-violet-event-name="your-dasherized-unique-identifier-here"` -> this tells Violet which event to track clicks under
 * `data-violet-event-label="your human friendly label here"` -> this sets the label of the event
 
+## Tracking video watch time 
+
+``` javascript
+    // Usage:
+    // <video data-violet-track-video-view="true" data-violet-resource-id="<%= resource.id %>" data-violet-event-name="intro_video_watch" data-violet-event-label="Intro Video" width="500px"  controls>
+    //   <source src="<%= resource.props['demo'].file_url %>" type="video/mp4">
+    // </video>
+```
 
 ## Visual analytics 
 
