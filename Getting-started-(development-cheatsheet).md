@@ -51,6 +51,15 @@ running a console
 docker-compose run --rm solutions_app rails c
 ```
 ### Test commands
+
+before running test commands, ensure that the test database is created:
+
+``` bash
+docker-compose run --rm solutions_test rails db:create
+docker-compose run --rm solutions_test rails db:migrate
+docker-compose run --rm solutions_test rails db:seed
+```
+
 running the full test suite on a pristine database
 ``` bash
 ./clean_run_tests.sh
