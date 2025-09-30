@@ -1,4 +1,16 @@
 # Running the app
+
+## clone the project
+```  bash
+git clone git@github.com:restarone/violet_rails.git
+cd violet_rails
+```
+
+## ensure docker is installed
+
+https://www.docker.com/get-started/
+
+
 ## build the project
 ```  bash
 docker-compose build
