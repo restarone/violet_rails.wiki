@@ -1,5 +1,7 @@
 # Running the app
 
+Want to follow along these steps with a video? See here: https://youtu.be/dNCPZhJ1t9E
+
 ## clone the project
 ```  bash
 git clone git@github.com:restarone/violet_rails.git
