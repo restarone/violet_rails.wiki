@@ -25,6 +25,14 @@ sudo apt install redis-server -y
 sudo apt-get install nginx -y
 ```
 ## Database setup (RDS)
+install psql client 
+
+``` bash
+sudo apt update
+sudo apt install postgresql postgresql-contrib
+```
+
+
 connect to the server as the default postgres user 
 ``` bash
 psql -h endpoint.compute-1.amazonaws.com -p 5432 -d postgres -U postgres
@@ -35,6 +43,7 @@ CREATE ROLE username;
 ALTER ROLE  username  WITH LOGIN;
 ALTER USER  username  CREATEDB;
 ALTER USER  username  WITH PASSWORD 'passwordhere';
+ \q
 ```
 create the database
 ``` bash
