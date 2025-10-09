@@ -24,6 +24,15 @@ sudo apt install redis-server -y
 
 sudo apt-get install nginx -y
 ```
+⚠️ got an error related to zlib.h: No such file or directory when installing openssl for rbenv install? 
+install zlib:
+
+``` bash
+sudo apt-get install libz-dev
+```
+
+
+
 ## Database setup (RDS)
 install psql client 
 
