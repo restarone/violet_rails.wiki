@@ -1,4 +1,4 @@
-#Getting the visitor locale 
+# Getting the visitor locale 
 the `/cookies/fetch` endpoint serves locale data
 ``` javascript 
 <script>
