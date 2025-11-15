@@ -6,7 +6,7 @@ Violet Rails includes a flexible and powerful graph-based (JSON) object modellin
 ## Capabilities
 
 ### Define Domain entities (Namespaces)
-Model your business domain using graphs. Domain Entities, also known as Namespaces are used to implement the data layer concerns like schemas, validations and inter domain entity relations (Namespace associations). For every Namespace, Violet will scaffold a REST/GraphQL API for flexible CRUD (create, read, update, delete) operations. 
+Model your business domain. Domain Entities, also known as Namespaces are used to implement the data layer concerns like schemas, validations and inter domain entity relations (Namespace associations). For every Namespace, Violet will scaffold a REST/GraphQL API for flexible CRUD (create, read, update, delete) operations. 
 <img width="1158" alt="Screen Shot 2022-04-23 at 11 26 28 AM" src="https://user-images.githubusercontent.com/35935196/164913482-c5e36035-1bc3-4bb5-9330-9cb70ee0665c.png">
 
 ### Associations
@@ -54,6 +54,7 @@ Using a combination of systems, Violet Rails is able to:
 using a simple Ruby class defined in an External API Connection you can connect with any system using a cron or on-demand trigger. Below we have defaulted to `raise error` for the model, but you can define [a plain old ruby class as exemplified here](https://github.com/restarone/violet_rails/blob/master/test/fixtures/external_api_clients.yml#L37-L55)
 <img width="1158" alt="Screen Shot 2022-04-23 at 11 49 06 AM" src="https://user-images.githubusercontent.com/35935196/164943725-86f56d93-0400-475d-a156-e3a9efb33ab6.png">
 
+External API Connections are Violet's Code Executor. Use the Violet Rails hosted Ruby toolchain and bundled binaries to run workflow automation tasks using plain old Ruby code. 
 
 ## Definitions
 
