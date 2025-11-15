@@ -5,9 +5,16 @@ Violet Rails includes a flexible and powerful graph-based (JSON) object modellin
 
 ## Capabilities
 
-### Define custom entities 
-Used for implementing flexible schemas for CRUD (create, read, update, delete) operations. 
+### Define Domain entities (Namespaces)
+Model your business domain using graphs. Domain Entities, also known as Namespaces are used to implement the data layer concerns like schemas, validations and inter domain entity relations (Namespace associations). For every Namespace, Violet will scaffold a REST/GraphQL API for flexible CRUD (create, read, update, delete) operations. 
 <img width="1158" alt="Screen Shot 2022-04-23 at 11 26 28 AM" src="https://user-images.githubusercontent.com/35935196/164913482-c5e36035-1bc3-4bb5-9330-9cb70ee0665c.png">
+
+### Associations
+Model relational data with associations, 
+
+<img width="1007" height="709" alt="Screenshot 2025-11-15 at 12 41 38 PM" src="https://github.com/user-attachments/assets/063bf787-039b-4ea9-b2f1-2cc5cdbd7705" />
+
+ 
 
 ### Render Forms with client-side validations
 Define your form primitives in JSON with support for: file uploads, rich text, validations and recaptcha
@@ -33,7 +40,7 @@ Here's a HTTP API Editor recipe for an action that sends a message to Discord wh
 
 
 
-### Connect external systems to Violet Rails
+### Run workflows / connect external systems to Violet Rails
 To query Violet Rails from a different application, you have two options. There is a REST and GraphQL interface, both of which are available with or without authentication (if you don't use authentication you won't have write access). 
 <img width="1083" alt="Screen Shot 2022-04-23 at 11 44 16 AM" src="https://user-images.githubusercontent.com/35935196/164943679-bf86d152-492c-4611-9153-520bd98dc690.png">
 
