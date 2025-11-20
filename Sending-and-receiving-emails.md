@@ -12,3 +12,27 @@ MAILGUN_INGRESS_SIGNING_KEY=foo
 https://api.rubyonrails.org/v6.0.3.4/classes/ActionMailbox/Ingresses/Mailgun/InboundEmailsController.html
 
 ## DNS configuration (docs WIP)
+
+## Programmatically sending emails in Violet
+
+Quick reference example: https://github.com/restarone/violet_rails/blob/master/test/plugin_fixtures/billables_report_plugin.yml#L88 
+
+``` ruby
+subject = "Report of hours logged generated at: #{current_time.strftime("%A, %B #{current_time.day.ordinalize} %Y at%l:%M%p %Z")}"
+        email_content = <<-HTML
+        <div class='trix-content'>
+          <div>Please find the reports of hours logged for different clients listed below;<br><br>
+          </div>
+          <ol>
+            #{generate_email_content_for_clients}
+          </ol>
+        </div>
+        HTML
+
+        # Sending email report
+        email_thread = MessageThread.create!(recipients: [reporting_emails], subject: subject)
+        email_message = email_thread.messages.create!(
+          content: email_content.html_safe,
+          attachments: email_attachments
+        )
+```
