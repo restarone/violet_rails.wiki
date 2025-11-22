@@ -7,7 +7,7 @@ For a primer on using the CMS [see here](https://github.com/restarone/violet_rai
 ## Violet Rails core development (Ruby, Rails stack)
 For implementing new features on top of Violet Rails, [follow this guide](https://github.com/restarone/violet_rails/wiki/Getting-started-(development-cheatsheet)) to setup your local development environment.
 
-### Generating resources
-The CMS has its own generator for creating resources, [see more here](https://github.com/comfy/comfortable-mexican-sofa/wiki/HowTo:-Reusing-Admin-Area)
-### Rendering models 
+### Generating models for extending Violet Rails core functionality
+The Admin CMS has its own generator for creating resources, [see more here](https://github.com/comfy/comfortable-mexican-sofa/wiki/HowTo:-Reusing-Admin-Area)
+### Rendering custom content models 
 [see more here](https://github.com/comfy/comfortable-mexican-sofa/wiki/HowTo:-Render-Non-Comfy-Models-as-Pages)
