@@ -82,6 +82,22 @@ For `movies` API namespace below, `Tags` and `Title` are dynamically-generated c
 
 ![property-columns](https://user-images.githubusercontent.com/73725297/222608639-59e204b1-211b-4dbc-bcfd-a404d10c3a9b.PNG)
 
+## Accessing properties and non-primitive properties
+
+To access properties, use .props[] and .properties
+To access primitives, use the .properties
+
+``` ruby
+report.update(properties:{**report.properties.symbolize_keys, ssl_enabled: ssl_enabled, success:content_success})
+
+```
+
+to access non-primitives, use .props.
+
+``` ruby
+<img src='#{report.props['screenshot'].file_url}'/>
+```
+
 ## Rendering
 There API system features a powerful renderer that debuted with the launch of Nikean's Psychedelic Storytelling platform: https://nikean.org
 
