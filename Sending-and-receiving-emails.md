@@ -36,3 +36,15 @@ subject = "Report of hours logged generated at: #{current_time.strftime("%A, %B 
           attachments: email_attachments
         )
 ```
+use a template instead of manually constructing the HTML and send email templates with dynamically injected segments: 
+
+``` ruby
+subject = "Support request: #{Time.now.strftime("%A, %B #{Time.now.day.ordinalize} %Y at%l:%M%p %Z")}"
+email_content = EmailTemplate.find_by(slug: 'support_request').inject_dynamic_segments({email: api_resource.properties['email'], product: api_resource.properties['product'][0]})
+
+# Sending email report
+email_thread = MessageThread.create!(recipients: ['contact@restarone.com'], subject: subject)
+email_message = email_thread.messages.create!(
+  content: email_content.html_safe,
+)
+```
