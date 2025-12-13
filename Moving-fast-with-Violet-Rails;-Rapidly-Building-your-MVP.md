@@ -1,5 +1,5 @@
 # shipping HTML page
-Copy paste the following HTML and give it a whirl
+Click the root page and Copy paste the following HTML and hit update
 ``` html
 <p><title>The Violet Rails Hackathon</title>
 </p>
@@ -174,7 +174,7 @@ Copy paste the following HTML and give it a whirl
 # adding a form
  API > New Namespace > Create Namespace
 
-After creating the namespace copy paste the following code, note the special token that renders the form
+After creating the namespace, create a new page called 'register' copy paste the following code, note the special token that renders the form
 
 ``` html
 <p><title>The Violet Rails Hackathon</title>
