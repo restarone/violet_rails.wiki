@@ -210,6 +210,11 @@ deploy to environment
 ``` bash
 BRANCH=branch bundle exec cap staging deploy
 ```
+
+# Developing your application on Violet Rails
+
+See here: https://github.com/restarone/violet_rails/wiki/Moving-fast-with-Violet-Rails;-Rapidly-Building-your-MVP
+
 # Using the Violet Rails template as a base
 To use the application as a starting point, you will need to make a few changes to the docker configuration. To start, clone the repo
 ``` bash
