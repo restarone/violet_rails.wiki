@@ -252,3 +252,41 @@ After creating the namespace, create a new page called 'register' copy paste the
 </p>
 </footer>
 ```
+
+# performing business logic 
+On your API Namespace, navigate to the Actions Editor and create a Custom Action that fires when a new resource instance is created. Here's an example Custom Action that passes data to an LLM, gets the response, puts it into an email and sends it off to a recipient: 
+
+
+``` ruby
+
+ollama_url = 'https://your-endpoint.here'
+model = 'mistral'
+constructed_string = 's' + 'y' + 's' + 't' + 'e' + 'm'
+  
+sys_prompt = "You are a helpful expert legal assistant. Analyze the following legal document and user prompt and please provide a professional and precise analysis making sure to only stay within the legal sphere."
+messages = [{role: constructed_string, content: sys_prompt}, {role: 'user', content: api_resource.properties['document']}, {role: 'user', content: api_resource.properties['prompt']}]
+  
+llm_server_response = HTTParty.post("#{ollama_url}/api/chat", headers: { "Content-Type" => 'application/json;charset=utf-8' }, body: { model: model, messages: messages, stream: false }.to_json)
+  
+if llm_server_response.code == 200
+  result = JSON.parse(llm_server_response.body)
+  review_response = ApiNamespace.find_by(slug: "contact_review_response").api_resources.create!(properties: {contract_review_request_id: api_resource.id, llm_response: result.to_s, content: result["message"]["content"]})
+
+  subject = "Your document review"
+  email_content = <<-HTML
+    <div class='trix-content'>
+      <div>Here is your document review;<br><br>
+      </div>
+      <strong>Analysis</strong>
+      #{ApiAction.last.simple_format(review_response.properties['content'])}
+    </div>
+  HTML
+  # Sending email report
+  email_thread = MessageThread.create!(recipients: [api_resource.properties['email']], subject: subject)
+  email_message = email_thread.messages.create!(
+    content: email_content.html_safe,
+  )
+else
+  raise("Ollama error: #{llm_server_response.body}")
+end
+```
